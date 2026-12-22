@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLC-101 Examination</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="bg"></div><div class="dots"></div>
+<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<header>
+ <img class="brand-msdc" src="msdc_logo.png" alt="MSDC — Manipal Skill Development Center">
+ <div class="header-right">
+  <img class="brand-school" src="schoolofitskills_logo.png" alt="School of IT Skills">
+  <button id="adminBtn" class="ghost">Admin</button>
+ </div>
+</header>
+<main>
+ <section id="intro" class="hero"><h1>Foundations of Cloud Computing</h1><p>CLC-101 examination. 50 questions, 90 minutes.</p><button id="open" class="primary">Enter exam</button></section>
+ <section id="exam" hidden>
+  <div class="exam-content">
+   <div class="exam-heading"><div><p class="eyebrow">CLC-101 EXAMINATION</p><h1>Exam in progress</h1></div><p id="who"></p></div>
+   <div id="list"></div>
+  </div>
+  <aside class="glass exam-panel" aria-label="Exam status">
+   <div class="timer-head"><div><p class="panel-label">Time remaining</p><div id="clock" role="timer" aria-live="off">90:00</div></div><span class="exam-status"><i></i>In progress</span></div>
+   <div class="progress-block"><div class="progress-heading"><span>Answered</span><strong id="count"></strong></div><div class="bar" role="progressbar" aria-label="Exam progress" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><i id="fill"></i></div></div>
+   <p class="nav-heading">Question navigator</p><nav id="nav" aria-label="Question navigator"></nav>
+   <div class="nav-key" aria-hidden="true"><span><i class="key-dot answered"></i>Answered</span><span><i class="key-dot"></i>Not answered</span></div>
+   <p id="net" role="status" aria-live="polite"></p><button id="submit" class="primary">Submit exam</button>
+  </aside>
+ </section>
+ <section id="done" class="hero" hidden><h1>Your answers are in.</h1><p>Your exam has been submitted. You may close this window.</p><button id="next" class="ghost">Next student</button></section>
+</main>
+<dialog id="join"><form><h2>Before you begin</h2><p>The 90-minute timer starts as soon as you continue.</p>
+ <label>Full Name<input name="name" required maxlength="60" autocomplete="off"></label>
+ <label>Roll No<input name="roll" required maxlength="30" autocomplete="off"></label>
+ <label>Stream<input name="stream" required maxlength="40" placeholder="For example, BCA"></label>
+ <p class="err"></p><button class="primary">Start exam</button></form></dialog>
+<dialog id="confirm"><form method="dialog"><h2>Submit your exam?</h2><p id="warn"></p><button class="ghost" value="">Keep working</button> <button class="primary" value="yes">Submit exam</button></form></dialog>
+<dialog id="login"><form><h2>Admin login</h2><label>Password<input type="password" name="password" required></label><p class="err"></p><button class="primary">Log in</button> <button type="button" class="ghost close">Cancel</button></form></dialog>
+<dialog id="board"><div class="top"><h2>Live submissions</h2><span><a id="dl" class="primary">Download Excel</a> <button class="ghost close">Close</button></span></div>
+ <p id="stats"></p><p id="adminMessage" role="status" aria-live="polite"></p><input id="find" placeholder="Search name, roll no or stream"><div class="scroll"><table><thead><tr><th>Name</th><th>Roll No</th><th>Stream</th><th>Status</th><th>Answered</th><th>Score</th><th>Started</th><th>Submitted</th><th>Minutes</th><th>Actions</th></tr></thead><tbody id="tbody"></tbody></table></div></dialog>
+<dialog id="editStudent"><form id="editForm"><h2>Edit student details</h2><p>Update the student's name, roll number, or stream.</p>
+ <label>Full Name<input name="name" required maxlength="60" autocomplete="off"></label>
+ <label>Roll No<input name="newRoll" required maxlength="30" autocomplete="off"></label>
+ <label>Stream<input name="stream" required maxlength="40" autocomplete="off"></label>
+ <p class="err"></p><div class="form-actions"><button type="button" class="ghost close">Cancel</button><button type="submit" class="primary">Save changes</button></div>
+</form></dialog>
+<dialog id="deleteConfirm"><form id="deleteForm"><h2>Delete student record?</h2><p id="deleteTarget"></p><p id="deleteWarning"></p>
+ <p class="err"></p><div class="form-actions"><button type="button" class="ghost close">Cancel</button><button type="submit" class="danger-button">Delete record</button></div>
+</form></dialog>
+<script src="app.js"></script></body></html>
