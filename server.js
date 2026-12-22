@@ -74,8 +74,10 @@ http.createServer((req,res)=>{const u=new URL(req.url,'http://x');let raw='';
     save();return send(res,200,paper(db[key]))}
    if(!s)return send(res,404,{error:'Session not found.'});
    if(u.pathname==='/api/resume')return send(res,200,paper(s));
-   if(!s.end){const late=Date.now()>s.start+TIME+15e3;if(!late)record(s,b.ans);
-    if(late||u.pathname==='/api/submit')finish(s,late||Date.now()>=s.start+TIME);else save()}
+   if(!s.end){const now=Date.now(),deadline=s.start+TIME,late=now>deadline+15e3,expired=now>=deadline;if(!late)record(s,b.ans);
+    const unanswered=s.paper.length-Object.keys(s.ans).length;
+    if(u.pathname==='/api/submit'&&!expired&&!late&&unanswered>0){save();return send(res,400,{error:`Answer all ${unanswered} remaining question${unanswered===1?'':'s'} before submitting.`})}
+    if(late||u.pathname==='/api/submit')finish(s,late||expired);else save()}
    return send(res,200,{done:!!s.end})}
   if(u.pathname.startsWith('/api/')){if(!admins.has(u.searchParams.get('key')))return send(res,401,{error:'Log in again.'});
    if(u.pathname==='/api/live'){res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache'});res.write(`data: ${JSON.stringify(rows())}\n\n`);live.add(res);res.on('close',()=>live.delete(res));return}
