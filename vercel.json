@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "questions.json"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:endpoint*",
+      "destination": "/api/index?endpoint=:endpoint*"
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 const $=s=>document.querySelector(s);
-let token=localStorage.getItem('exam'),ans={},end=0,total=0,tick,sending=false,source,adminKey=null,pendingDeleteRoll=null;
+let token=localStorage.getItem('exam'),ans={},end=0,total=0,tick,sending=false,adminKey=null,pendingDeleteRoll=null,pollTimer,refreshing=false;
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
-async function api(path,body){const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+async function readJsonResponse(r){
  let d;try{d=JSON.parse(await r.text())}
  catch{throw Object.assign(new Error('The exam API returned a web page instead of JSON. Open the address printed by the server terminal and make sure the server is running.'),{status:r.status})}
  if(!r.ok)throw Object.assign(new Error(d.error),{status:r.status});return d}
+async function api(path,body){return readJsonResponse(await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}))}
+async function adminGet(path){return readJsonResponse(await fetch('/api/'+path,{headers:{Authorization:`Bearer ${adminKey}`},cache:'no-store'}))}
 function show(id){['intro','exam','done'].forEach(s=>$('#'+s).hidden=s!==id);scrollTo(0,0)}
 
 function load(d){token=d.token;localStorage.setItem('exam',token);
@@ -56,6 +58,10 @@ function table(){const f=$('#find').value.toLowerCase();
   return el('tr',{},...cells,actions)
  }))}
 function setAdminMessage(text,type){const message=$('#adminMessage');message.textContent=text;message.className=text?type||'success':''}
+async function refreshAdmin(){if(refreshing||!adminKey)return;refreshing=true;
+ try{const rows=await adminGet('rows');if(!Array.isArray(rows))throw new Error('The server returned an invalid student list.');data=rows;table()}
+ catch(error){setAdminMessage(error.message,'error')}
+ finally{refreshing=false}}
 function adminActionError(error){return error.status===404&&error.message==='Session not found.'
  ?'The exam server is running an older version. Restart it, then log in again.'
  :error.message}
@@ -69,8 +75,13 @@ $('#find').oninput=table;
 $('#adminBtn').onclick=()=>$('#login').showModal();
 $('#login form').onsubmit=async e=>{e.preventDefault();const err=e.target.querySelector('.err');
  try{const{key}=await api('admin',Object.fromEntries(new FormData(e.target)));e.target.reset();err.textContent='';$('#login').close();
-  adminKey=key;setAdminMessage('');$('#dl').href='/api/export?key='+key;source=new EventSource('/api/live?key='+key);source.onmessage=m=>{data=JSON.parse(m.data);table()};$('#board').showModal()}
+  adminKey=key;setAdminMessage('');$('#board').showModal();refreshAdmin();clearInterval(pollTimer);pollTimer=setInterval(refreshAdmin,3000)}
  catch(x){err.textContent=x.message}};
+$('#dl').onclick=async e=>{e.preventDefault();
+ try{const response=await fetch('/api/export',{headers:{Authorization:`Bearer ${adminKey}`},cache:'no-store'});
+  if(!response.ok){let result;try{result=await response.json()}catch{result={}}throw Object.assign(new Error(result.error||'Could not download the results.'),{status:response.status})}
+  const url=URL.createObjectURL(await response.blob()),link=document.createElement('a');link.href=url;link.download='CLC-101-results.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ catch(error){setAdminMessage(error.message,'error')}};
 $('#editForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('[type=submit]'),err=form.querySelector('.err'),originalRoll=form.dataset.originalRoll;
  const changes={name:form.elements.namedItem('name').value,newRoll:form.elements.namedItem('newRoll').value,stream:form.elements.namedItem('stream').value};
  button.disabled=true;err.textContent='';
@@ -87,5 +98,5 @@ $('#deleteForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarge
  finally{button.disabled=false}};
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('#deleteConfirm').onclose=()=>{pendingDeleteRoll=null};
-$('#board').onclose=()=>{if(source)source.close();source=null;adminKey=null;data=[];$('#tbody').replaceChildren();setAdminMessage('')};
+$('#board').onclose=()=>{clearInterval(pollTimer);pollTimer=null;adminKey=null;data=[];$('#tbody').replaceChildren();setAdminMessage('')};
 if(token)api('resume',{token}).then(load).catch(e=>{if(e.status===404)localStorage.removeItem('exam')});
