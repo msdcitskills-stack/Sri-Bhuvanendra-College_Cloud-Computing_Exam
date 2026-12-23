@@ -1,7 +1,9 @@
 const $=s=>document.querySelector(s);
 let token=localStorage.getItem('exam'),ans={},end=0,total=0,tick,sending=false,source,adminKey=null,pendingDeleteRoll=null;
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
-async function api(path,body){const r=await fetch('/api/'+path,{method:'POST',body:JSON.stringify(body)}),d=await r.json();
+async function api(path,body){const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ let d;try{d=JSON.parse(await r.text())}
+ catch{throw Object.assign(new Error('The exam API returned a web page instead of JSON. Open the address printed by the server terminal and make sure the server is running.'),{status:r.status})}
  if(!r.ok)throw Object.assign(new Error(d.error),{status:r.status});return d}
 function show(id){['intro','exam','done'].forEach(s=>$('#'+s).hidden=s!==id);scrollTo(0,0)}
 
