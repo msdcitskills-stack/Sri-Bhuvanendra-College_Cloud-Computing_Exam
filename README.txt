@@ -16,10 +16,30 @@ untouched as a backup. Exam records are then stored persistently in exam.sqlite.
 exam.sqlite only after stopping the server so pending SQLite writes are checkpointed.
 results.xlsx is refreshed automatically, and the admin page can download a current workbook.
 
-SQLite file storage is for the local Node.js server. Vercel serverless functions do not
-provide a durable shared SQLite file, so this configuration is not a working Vercel exam
-deployment. Keep the app running on the invigilator's computer and let students connect
-over the same network.
+Deploy to Vercel with Turso
+---------------------------
+The Vercel API uses Turso's persistent SQLite-compatible database. The local exam.sqlite
+file is not used by Vercel because serverless function files are temporary.
+
+1. Create a Turso database and copy its database URL and auth token.
+2. Add these variables in Vercel Project Settings > Environment Variables for Production
+   (and Preview if required):
+   - TURSO_DATABASE_URL
+   - TURSO_AUTH_TOKEN
+   - ADMIN_PASS: a unique password of at least 12 characters
+   - ADMIN_SECRET: a random secret of at least 32 characters
+3. Generate an ADMIN_SECRET locally with:
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+4. Deploy the project root to Vercel and redeploy after changing environment variables.
+   The API creates its table in Turso automatically. The frontend is served from public/.
+
+To copy existing local exams to Turso, put the Turso credentials in your ignored .env file,
+stop the local server, then run: npm run migrate:turso. This import is safe to repeat; it
+does not overwrite records already in Turso.
+
+Never commit .env or paste database tokens into source files. The admin login token expires
+after eight hours. The admin rows refresh every three seconds, and Excel files are generated
+on demand.
 
 Tests
 -----

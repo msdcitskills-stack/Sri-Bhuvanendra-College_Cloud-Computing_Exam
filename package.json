@@ -5,12 +5,14 @@
   "engines": {
     "node": ">=22"
   },
-  "scripts": {
-    "start": "node server.js",
-    "test": "node --test"
-  },
   "dependencies": {
+    "@tursodatabase/serverless": "^1.4.1",
     "better-sqlite3": "^13.2.0",
     "dotenv": "^17.2.3"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "migrate:turso": "node scripts/migrate-sqlite-to-turso.mjs"
   }
 }
