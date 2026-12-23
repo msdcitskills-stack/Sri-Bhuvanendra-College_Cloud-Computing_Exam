@@ -3,6 +3,9 @@ node_modules/
 .env
 .env.*
 !.env.example
+exam.sqlite
+exam.sqlite-shm
+exam.sqlite-wal
 data.json
 data.tmp
 results.xlsx

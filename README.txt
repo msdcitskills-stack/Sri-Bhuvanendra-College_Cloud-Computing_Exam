@@ -4,38 +4,22 @@ Run locally
 -----------
 1. Install Node.js 22 or newer.
 2. Open a terminal in this folder and run: npm install
-3. Run: npm start
-4. Students on the same Wi-Fi/LAN use the "Students use" address printed in the terminal.
+3. Copy .env.example to .env and replace ADMIN_PASS with a private password.
+4. Run: npm start
+5. Students on the same Wi-Fi/LAN use the "Students use" address printed in the terminal.
    Allow Node.js through the firewall if students cannot connect.
-5. The local admin password defaults to MSDC@123. Set ADMIN_PASS before starting the
-   server to use a different password.
 
-Local exams are stored in data.json and results.xlsx is refreshed automatically.
-Back up data.json. To clear all local exam records, stop the server and remove data.json.
-To allow one student to restart locally, stop the server and remove that student's entry
-from data.json.
+If an older server is already running, wait until the exam is finished and stop it before
+starting this version; the older process may still write data.json. On first startup,
+existing data.json records are reconciled into exam.sqlite once, and data.json is left
+untouched as a backup. Exam records are then stored persistently in exam.sqlite. Back up
+exam.sqlite only after stopping the server so pending SQLite writes are checkpointed.
+results.xlsx is refreshed automatically, and the admin page can download a current workbook.
 
-Deploy to Vercel with Neon
---------------------------
-The Vercel deployment uses Neon Postgres for persistent student records. It does not use
-data.json or results.xlsx as serverless storage.
-
-1. Create a Neon project and copy its pooled Postgres connection string.
-2. In Vercel, open the project settings and add these environment variables for Production
-   (and Preview if needed):
-   - DATABASE_URL: the Neon connection string
-   - ADMIN_PASS: a unique admin password of at least 12 characters
-   - ADMIN_SECRET: a random secret of at least 32 characters
-3. Generate an ADMIN_SECRET locally with:
-   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-4. Deploy the project root to Vercel, then redeploy after changing environment variables.
-   The API creates its exam_sessions table in Neon on first use.
-
-Do not commit the Neon connection string or admin secrets. The admin login token expires
-after eight hours. Admin rows refresh every three seconds, and Excel exports are generated
-on demand.
-Local data.json records are not automatically copied into Neon; migrate any needed records
-before relying on the hosted deployment.
+SQLite file storage is for the local Node.js server. Vercel serverless functions do not
+provide a durable shared SQLite file, so this configuration is not a working Vercel exam
+deployment. Keep the app running on the invigilator's computer and let students connect
+over the same network.
 
 Tests
 -----
