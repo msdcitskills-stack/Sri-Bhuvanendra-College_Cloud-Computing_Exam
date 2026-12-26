@@ -8,7 +8,7 @@ const {createXlsx}=require('./xlsx');
 const {createStore}=require('./lib/sqlite-store');
 const {DEFAULT_SUBJECT,SUBJECTS,scopedRollKey}=require('./lib/subjects');
 
-const PORT=process.env.PORT||3000,PASS=process.env.ADMIN_PASS||'MSDC@123',TIME=90*60e3,N=50;
+const PORT=process.env.PORT||3000,PASS=process.env.ADMIN_PASS||'MSDC@123',TIME=60*60e3,N=50;
 const file=name=>path.join(__dirname,name);
 const id=()=>crypto.randomBytes(16).toString('hex');
 const shuffle=items=>{const result=[...items];for(let i=result.length-1;i>0;i--){const j=crypto.randomInt(i+1);[result[i],result[j]]=[result[j],result[i]]}return result};
@@ -24,7 +24,7 @@ function createServer(options={}){
  const admins=new Set();
  let resultsTimer;
 
- function rows(){return database.listSessions().map(s=>({name:s.name,roll:s.roll,stream:s.stream,
+ function rows(subject){return database.listSessions().filter(s=>subject===undefined||(s.subject||DEFAULT_SUBJECT)===subject).map(s=>({name:s.name,roll:s.roll,stream:s.stream,
   subject:s.subject||DEFAULT_SUBJECT,subjectName:SUBJECTS[s.subject||DEFAULT_SUBJECT].label,
   status:s.end?(s.auto?'Time up':'Submitted'):'In progress',answered:Object.keys(s.ans).length,
   score:s.end?s.score:'',started:when(s.start),submitted:when(s.end),
@@ -169,9 +169,14 @@ function createServer(options={}){
      if(!admins.has(adminKey))return send(res,401,{error:'Log in again.'});
      if(url.pathname==='/api/rows')return send(res,200,rows());
      if(url.pathname!=='/api/export')return send(res,404,{error:'Not found.'});
+     const subject=url.searchParams.get('subject');
+     if(subject!==null&&!Object.prototype.hasOwnProperty.call(SUBJECTS,subject)){
+      return send(res,400,{error:'Select a valid exam subject.'});
+     }
+     const filename=subject===null?'exam-results.xlsx':`${subject.toLowerCase()}-exam-results.xlsx`;
      res.writeHead(200,{'Content-Type':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'Content-Disposition':'attachment; filename="exam-results.xlsx"','Cache-Control':'no-store'});
-     return res.end(xlsx());
+      'Content-Disposition':`attachment; filename="${filename}"`,'Cache-Control':'no-store'});
+     return res.end(createXlsx(rows(subject===null?undefined:subject)));
     }
 
     if(req.method!=='GET'&&req.method!=='HEAD')return send(res,405,{error:'Method not allowed.'});

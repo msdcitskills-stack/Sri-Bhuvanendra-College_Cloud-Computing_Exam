@@ -16,9 +16,9 @@ function show(id){['intro','exam','done'].forEach(s=>$('#'+s).hidden=s!==id);doc
 function showSubjectPicker(){if(!$('#subjectPicker').open)$('#subjectPicker').showModal()}
 function selectSubject(code){
  selectedSubject=code;const subject=SUBJECTS[code];
- $('#introTitle').textContent=subject.title;$('#introDetail').textContent=`${code} examination · 50 questions · 90 minutes`;
+ $('#introTitle').textContent=subject.title;$('#introDetail').textContent=`${code} examination · 50 questions · 60 minutes`;
  $('#examSubject').textContent=subject.label;
- $('#joinSubject').textContent=`${subject.label} · ${code}. The 90-minute timer starts as soon as you continue.`;
+ $('#joinSubject').textContent=`${subject.label} · ${code}. The 60-minute timer starts as soon as you continue.`;
  document.title=`${subject.label} Examination`;
  $('#subjectPicker').close();show('intro');$('#open').focus()
 }
@@ -105,12 +105,38 @@ $('#previousQuestion').onclick=()=>setQuestion(currentQuestion-1);
 $('#nextQuestion').onclick=nextQuestion;
 $('#submit').onclick=openSubmitConfirmation;
 $('#confirm').onclose=()=>{if($('#confirm').returnValue==='yes')submit()};
-$('#next').onclick=()=>{localStorage.removeItem('ans-'+token);localStorage.removeItem('question-'+token);localStorage.removeItem('exam');token=null;selectedSubject=null;document.title='College Examinations';$('#introTitle').textContent='Choose your examination';$('#introDetail').textContent='50 questions, 90 minutes.';show('intro');showSubjectPicker()};
+$('#next').onclick=()=>{localStorage.removeItem('ans-'+token);localStorage.removeItem('question-'+token);localStorage.removeItem('exam');token=null;selectedSubject=null;document.title='College Examinations';$('#introTitle').textContent='Choose your examination';$('#introDetail').textContent='50 questions, 60 minutes.';show('intro')};
 
-let data=[];
-function table(){const f=$('#find').value.toLowerCase();
- $('#stats').textContent=`${data.length} students, ${data.filter(r=>r.status!=='In progress').length} finished`;
- $('#tbody').replaceChildren(...data.filter(r=>`${r.name} ${r.roll} ${r.stream} ${r.subjectName}`.toLowerCase().includes(f)).map(r=>{
+let data=[],adminSubject=null,adminLoaded=false;
+function renderAdminHome(){
+ $('#adminOverviewStats').textContent=adminLoaded
+  ?`${data.length} exam records across all subjects`
+  :'Loading submissions…';
+ $('#adminSubjects').replaceChildren(...Object.entries(SUBJECTS).map(([code,subject])=>{
+  const records=data.filter(row=>row.subject===code),finished=records.filter(row=>row.status!=='In progress').length;
+  return el('button',{type:'button',className:'admin-subject-card',onclick:()=>openAdminSubject(code),
+   'aria-label':`Open ${subject.label} submissions`},
+   el('span',{className:'admin-subject-code',textContent:code}),
+   el('strong',{textContent:subject.label}),
+   el('span',{className:'admin-subject-description',textContent:subject.title}),
+   el('span',{className:'admin-subject-count',textContent:adminLoaded
+    ?`${records.length} ${records.length===1?'student':'students'} · ${finished} finished`:'Loading submissions…'}),
+   el('span',{className:'admin-card-arrow',textContent:'›',ariaHidden:true}))
+ }))
+}
+function openAdminSubject(code){
+ if(!Object.prototype.hasOwnProperty.call(SUBJECTS,code))return;
+ adminSubject=code;$('#adminSubjectCode').textContent=code;
+ $('#adminSubjectTitle').textContent=SUBJECTS[code].label;$('#find').value='';
+ $('#adminHome').hidden=true;$('#adminSubjectPanel').hidden=false;table()
+}
+function table(){if(!adminSubject)return;
+ const f=$('#find').value.toLowerCase(),records=data.filter(r=>r.subject===adminSubject);
+ const filtered=records.filter(r=>`${r.name} ${r.roll} ${r.stream} ${r.subjectName}`.toLowerCase().includes(f));
+ $('#stats').textContent=`${filtered.length} matching · ${records.length} total · ${records.filter(r=>r.status!=='In progress').length} finished`;
+ $('#emptyResults').textContent=records.length?'No submissions match your search.':'No submissions for this subject yet.';
+ $('#emptyResults').hidden=filtered.length!==0;$('.scroll').hidden=filtered.length===0;
+ $('#tbody').replaceChildren(...filtered.map(r=>{
   const cells=[r.name,r.roll,r.stream,r.subjectName,r.status,r.answered,r.score,r.started,r.submitted,r.minutes].map(v=>el('td',{textContent:v==null?'':v}));
   const actions=el('td',{className:'row-actions'},
    el('button',{type:'button',className:'ghost row-action',textContent:'Edit',onclick:()=>editStudent(r)}),
@@ -119,7 +145,7 @@ function table(){const f=$('#find').value.toLowerCase();
  }))}
 function setAdminMessage(text,type){const message=$('#adminMessage');message.textContent=text;message.className=text?type||'success':''}
 async function refreshAdmin(){if(refreshing||!adminKey)return;refreshing=true;
- try{const rows=await adminGet('rows');if(!Array.isArray(rows))throw new Error('The server returned an invalid student list.');data=rows;table()}
+ try{const rows=await adminGet('rows');if(!Array.isArray(rows))throw new Error('The server returned an invalid student list.');data=rows;adminLoaded=true;renderAdminHome();if(adminSubject)table()}
  catch(error){setAdminMessage(error.message,'error')}
  finally{refreshing=false}}
 function adminActionError(error){return error.status===404&&error.message==='Session not found.'
@@ -136,13 +162,19 @@ $('#find').oninput=table;
 $('#adminBtn').onclick=()=>$('#login').showModal();
 $('#login form').onsubmit=async e=>{e.preventDefault();const err=e.target.querySelector('.err');
  try{const{key}=await api('admin',Object.fromEntries(new FormData(e.target)));e.target.reset();err.textContent='';$('#login').close();
-  adminKey=key;setAdminMessage('');$('#board').showModal();refreshAdmin();clearInterval(pollTimer);pollTimer=setInterval(refreshAdmin,3000)}
+  adminKey=key;data=[];adminSubject=null;adminLoaded=false;$('#adminHome').hidden=false;$('#adminSubjectPanel').hidden=true;
+  setAdminMessage('');renderAdminHome();$('#board').showModal();refreshAdmin();clearInterval(pollTimer);pollTimer=setInterval(refreshAdmin,3000)}
  catch(x){err.textContent=x.message}};
-$('#dl').onclick=async e=>{e.preventDefault();
- try{const response=await fetch('/api/export',{headers:{Authorization:`Bearer ${adminKey}`},cache:'no-store'});
+$('#adminBack').onclick=()=>{adminSubject=null;$('#adminSubjectPanel').hidden=true;$('#adminHome').hidden=false;renderAdminHome()};
+async function downloadExcel(subject){
+ const query=subject?`?subject=${encodeURIComponent(subject)}`:'';
+ try{const response=await fetch(`/api/export${query}`,{headers:{Authorization:`Bearer ${adminKey}`},cache:'no-store'});
   if(!response.ok){let result;try{result=await response.json()}catch{result={}}throw Object.assign(new Error(result.error||'Could not download the results.'),{status:response.status})}
-  const url=URL.createObjectURL(await response.blob()),link=document.createElement('a');link.href=url;link.download='exam-results.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
- catch(error){setAdminMessage(error.message,'error')}};
+  const url=URL.createObjectURL(await response.blob()),link=document.createElement('a');link.href=url;
+  link.download=subject?`${subject.toLowerCase()}-exam-results.xlsx`:'exam-results.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ catch(error){setAdminMessage(error.message,'error')}}
+$('#dlAll').onclick=()=>downloadExcel();
+$('#dl').onclick=()=>{if(adminSubject)downloadExcel(adminSubject)};
 $('#editForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('[type=submit]'),err=form.querySelector('.err'),originalRoll=form.dataset.originalRoll,subject=form.dataset.subject;
  const changes={name:form.elements.namedItem('name').value,newRoll:form.elements.namedItem('newRoll').value,stream:form.elements.namedItem('stream').value};
  button.disabled=true;err.textContent='';
@@ -159,6 +191,6 @@ $('#deleteForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarge
  finally{button.disabled=false}};
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('#deleteConfirm').onclose=()=>{pendingDeleteRoll=null;pendingDeleteSubject=null};
-$('#board').onclose=()=>{clearInterval(pollTimer);pollTimer=null;adminKey=null;data=[];$('#tbody').replaceChildren();setAdminMessage('')};
-if(token)api('resume',{token}).then(load).catch(e=>{if(e.status===404){localStorage.removeItem('exam');token=null;showSubjectPicker()}});
-else showSubjectPicker();
+$('#board').onclose=()=>{clearInterval(pollTimer);pollTimer=null;adminKey=null;data=[];adminSubject=null;adminLoaded=false;
+ $('#adminSubjects').replaceChildren();$('#tbody').replaceChildren();$('#adminHome').hidden=false;$('#adminSubjectPanel').hidden=true;setAdminMessage('')};
+if(token)api('resume',{token}).then(load).catch(e=>{if(e.status===404){localStorage.removeItem('exam');token=null;show('intro')}});

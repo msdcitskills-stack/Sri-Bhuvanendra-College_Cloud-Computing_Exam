@@ -129,6 +129,7 @@ test('SQLite exam, submission gate, admin CRUD, and Excel export work end to end
  assert.equal(start.status,200);
  const exam=await start.json();
  assert.equal(exam.questions.length,50);
+ assert.ok(exam.left<=60*60*1000&&exam.left>60*60*1000-5000);
  assert.equal((await post(app.base,'start',{name:'Other',roll:'c 101',stream:'BCA'})).status,409);
  const aiMlStart=await post(app.base,'start',{name:'Student',roll:'C101',stream:'BCA',subject:'AML-101'});
  assert.equal(aiMlStart.status,200);
@@ -193,7 +194,16 @@ test('SQLite exam, submission gate, admin CRUD, and Excel export work end to end
 
  const workbook=await fetch(`${app.base}/api/export`,{headers:{Authorization:`Bearer ${key}`}});
  assert.equal(workbook.status,200);
- assert.equal(Buffer.from(await workbook.arrayBuffer()).subarray(0,2).toString(),'PK');
+ const allWorkbookXml=Buffer.from(await workbook.arrayBuffer()).toString('utf8');
+ assert.equal(allWorkbookXml.slice(0,2),'PK');
+ for(const subject of ['Cloud Computing','AI/ML','AI Integrated Fintech'])assert.ok(allWorkbookXml.includes(subject));
+ const cloudWorkbook=await fetch(`${app.base}/api/export?subject=CLC-101`,{headers:{Authorization:`Bearer ${key}`}});
+ assert.equal(cloudWorkbook.status,200);
+ assert.equal(cloudWorkbook.headers.get('content-disposition'),'attachment; filename="clc-101-exam-results.xlsx"');
+ const cloudWorkbookXml=Buffer.from(await cloudWorkbook.arrayBuffer()).toString('utf8');
+ assert.match(cloudWorkbookXml,/Updated Student/);
+ assert.doesNotMatch(cloudWorkbookXml,/AI\/ML|AI Integrated Fintech/);
+ assert.equal((await fetch(`${app.base}/api/export?subject=UNKNOWN`,{headers:{Authorization:`Bearer ${key}`} })).status,400);
 
  const deletion=await post(app.base,'admin/delete',{key,roll:'C102',subject:'CLC-101'});
  assert.equal(deletion.status,200);
@@ -214,7 +224,7 @@ test('SQLite sessions survive server restarts and expired sessions auto-submit',
   const exam=await (await post(firstApp.base,'start',{name:'Student',roll:'C201',stream:'BCA'})).json();
   await firstApp.close();
 
-  currentTime+=90*60*1000+16*1000;
+  currentTime+=60*60*1000+16*1000;
   secondApp=await createApp(t,{databasePath,now:()=>currentTime});
   const resumed=await post(secondApp.base,'resume',{token:exam.token});
   assert.equal((await resumed.json()).done,true);

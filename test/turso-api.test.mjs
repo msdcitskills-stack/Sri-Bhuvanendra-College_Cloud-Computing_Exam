@@ -66,6 +66,7 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
   assert.equal(started.status, 200);
   const exam = await started.json();
   assert.equal(exam.questions.length, 50);
+  assert.ok(exam.left <= 60 * 60 * 1000 && exam.left > 60 * 60 * 1000 - 5000);
   assert.equal((await post(handler, 'start', { name: 'Duplicate', roll: 't 101', stream: 'BCA' })).status, 409);
   const aiMlStarted = await post(handler, 'start', {
     name: 'Student', roll: 'T101', stream: 'BCA', subject: 'AML-101'
@@ -141,7 +142,25 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
     headers: { Authorization: `Bearer ${key}` }
   }));
   assert.equal(workbook.status, 200);
-  assert.equal(Buffer.from(await workbook.arrayBuffer()).subarray(0, 2).toString(), 'PK');
+  const allWorkbookXml = Buffer.from(await workbook.arrayBuffer()).toString('utf8');
+  assert.equal(allWorkbookXml.slice(0, 2), 'PK');
+  for (const subject of ['Cloud Computing', 'AI/ML', 'AI Integrated Fintech']) {
+    assert.ok(allWorkbookXml.includes(subject));
+  }
+  const cloudWorkbook = await handler(new Request(
+    'https://example.test/api/index?endpoint=export&subject=CLC-101',
+    { headers: { Authorization: `Bearer ${key}` } }
+  ));
+  assert.equal(cloudWorkbook.status, 200);
+  assert.equal(cloudWorkbook.headers.get('content-disposition'), 'attachment; filename="clc-101-exam-results.xlsx"');
+  const cloudWorkbookXml = Buffer.from(await cloudWorkbook.arrayBuffer()).toString('utf8');
+  assert.match(cloudWorkbookXml, /Edited Student/);
+  assert.doesNotMatch(cloudWorkbookXml, /AI\/ML|AI Integrated Fintech/);
+  const invalidWorkbook = await handler(new Request(
+    'https://example.test/api/index?endpoint=export&subject=UNKNOWN',
+    { headers: { Authorization: `Bearer ${key}` } }
+  ));
+  assert.equal(invalidWorkbook.status, 400);
 
   const deleted = await post(handler, 'admin/delete', { key, roll: 'T102', subject: 'CLC-101' });
   assert.equal(deleted.status, 200);
@@ -206,7 +225,7 @@ test('export finalizes expired unattended exams even without a preceding results
   const login = await post(handler, 'admin', { password: 'turso-test-password' });
   const { key } = await login.json();
 
-  currentTime += 90 * 60 * 1000 + 16_000;
+  currentTime += 60 * 60 * 1000 + 16_000;
   const exported = await handler(new Request('https://example.test/api/index?endpoint=export', {
     headers: { Authorization: `Bearer ${key}` }
   }));
@@ -217,7 +236,7 @@ test('export finalizes expired unattended exams even without a preceding results
   const raw = new Database(databasePath, { readonly: true });
   const session = raw.prepare('SELECT ended_at, auto_submitted FROM exam_sessions WHERE token_hash IS NOT NULL').get();
   raw.close();
-  assert.equal(session.ended_at, startedAt + 90 * 60 * 1000);
+  assert.equal(session.ended_at, startedAt + 60 * 60 * 1000);
   assert.equal(session.auto_submitted, 1);
   assert.equal(exam.done, false);
 });
