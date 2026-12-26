@@ -5,6 +5,7 @@
 <div class="bg"></div><div class="dots"></div>
 <svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
 <header>
+ <span id="examSubject" class="exam-subject" aria-live="polite"></span>
  <img class="brand-msdc" src="msdc_logo.png" alt="MSDC — Manipal Skill Development Center">
  <div class="header-right">
   <img class="brand-school" src="schoolofitskills_logo.png" alt="School of IT Skills">
@@ -15,7 +16,7 @@
  <section id="intro" class="hero"><p class="hero-kicker">MANIPAL SKILL DEVELOPMENT CENTER</p><h1 id="introTitle">Choose your examination</h1><p id="introDetail">50 questions, 90 minutes.</p><button id="open" class="primary">Enter exam</button></section>
  <section id="exam" hidden>
   <div class="exam-content">
-   <div class="exam-heading"><div><p id="examSubject" class="eyebrow">CLC-101 EXAMINATION</p><h1 id="examTitle">Examination in progress</h1></div><p id="who"></p></div>
+   <div class="exam-heading"><p id="who"></p></div>
    <div id="list"></div>
    <div class="question-controls" aria-label="Question controls">
     <button id="previousQuestion" class="ghost" type="button">← Previous</button>

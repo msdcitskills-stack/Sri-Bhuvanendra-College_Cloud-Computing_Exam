@@ -12,12 +12,12 @@ async function readJsonResponse(r){
  if(!r.ok)throw Object.assign(new Error(d.error),{status:r.status});return d}
 async function api(path,body){return readJsonResponse(await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}))}
 async function adminGet(path){return readJsonResponse(await fetch('/api/'+path,{headers:{Authorization:`Bearer ${adminKey}`},cache:'no-store'}))}
-function show(id){['intro','exam','done'].forEach(s=>$('#'+s).hidden=s!==id);scrollTo(0,0)}
+function show(id){['intro','exam','done'].forEach(s=>$('#'+s).hidden=s!==id);document.body.classList.toggle('exam-running',id==='exam');scrollTo(0,0)}
 function showSubjectPicker(){if(!$('#subjectPicker').open)$('#subjectPicker').showModal()}
 function selectSubject(code){
  selectedSubject=code;const subject=SUBJECTS[code];
  $('#introTitle').textContent=subject.title;$('#introDetail').textContent=`${code} examination · 50 questions · 90 minutes`;
- $('#examSubject').textContent=`${code} EXAMINATION`;$('#examTitle').textContent=`${subject.label} examination`;
+ $('#examSubject').textContent=subject.label;
  $('#joinSubject').textContent=`${subject.label} · ${code}. The 90-minute timer starts as soon as you continue.`;
  document.title=`${subject.label} Examination`;
  $('#subjectPicker').close();show('intro');$('#open').focus()
@@ -33,19 +33,27 @@ function load(d){token=d.token;localStorage.setItem('exam',token);
  $('#who').textContent=`${d.name}, ${d.roll}`;show('exam');renderQuestion();updateNavigator();progress();
  clearInterval(tick);tick=setInterval(clock,500);clock()}
 
-function renderQuestion(){const q=questions[currentQuestion],i=currentQuestion;
- const fieldset=el('fieldset',{className:'question-card'},el('legend',{},
-  el('span',{className:'q-index',textContent:`QUESTION ${String(i+1).padStart(2,'0')}`}),
-  el('span',{className:'q-prompt',id:'questionPrompt',textContent:q.q,tabIndex:-1})),
+function renderQuestion(shouldScroll=false){const q=questions[currentQuestion],i=currentQuestion;
+ const prompt=el('h1',{className:'q-prompt',id:'questionPrompt',textContent:q.q,tabIndex:-1});
+ const card=el('section',{className:'question-card'},
+  el('div',{className:'question-heading'},
+   el('span',{className:'q-index',textContent:`QUESTION ${String(i+1).padStart(2,'0')}`}),prompt));
+ card.setAttribute('aria-labelledby','questionPrompt');
+ const options=el('fieldset',{className:'answer-options'});
+ options.setAttribute('aria-labelledby','questionPrompt');
+ options.append(el('legend',{className:'sr-only',textContent:'Choose one answer'}),
   ...q.o.map((text,j)=>el('label',{className:'opt'},
    el('span',{className:'opt-key',textContent:String.fromCharCode(65+j),ariaHidden:true}),
    el('span',{className:'opt-text',textContent:text}),
    el('input',{type:'radio',name:'q'+i,checked:ans[i]===j,onchange:()=>pick(i,j)}))));
- $('#list').replaceChildren(fieldset);
+ card.append(options);
+ $('#list').replaceChildren(card);
  $('#previousQuestion').disabled=i===0;
  $('#nextQuestion').textContent=i===total-1?'Review & submit':'Next question →';
  $('#nextQuestion').setAttribute('aria-label',i===total-1?'Review and submit the exam':'Go to the next question');
  $('#questionPosition').textContent=`Question ${i+1} of ${total}`;
+ if(shouldScroll&&matchMedia('(max-width: 820px)').matches)card.scrollIntoView({block:'start',
+  behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  $('#questionPrompt').focus({preventScroll:true})}
 
 function updateNavigator(){Array.from($('#nav').children).forEach((button,i)=>{
@@ -54,12 +62,15 @@ function updateNavigator(){Array.from($('#nav').children).forEach((button,i)=>{
   button.setAttribute('aria-label',`Question ${i+1}${answered?', answered':', not answered'}`);
   if(i===currentQuestion){
    button.setAttribute('aria-current','step');
-   if(matchMedia('(max-width: 820px)').matches)button.scrollIntoView({block:'nearest',inline:'center',
-    behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+   if(matchMedia('(max-width: 820px)').matches){
+    const nav=$('#nav'),navRect=nav.getBoundingClientRect(),buttonRect=button.getBoundingClientRect();
+    nav.scrollTo({left:nav.scrollLeft+buttonRect.left-navRect.left-(nav.clientWidth-button.clientWidth)/2,
+     behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+   }
   }else button.removeAttribute('aria-current')
  })}
 function setQuestion(index){if(!Number.isInteger(index)||index<0||index>=total)return;
- currentQuestion=index;localStorage.setItem('question-'+token,String(index));renderQuestion();updateNavigator()}
+ currentQuestion=index;localStorage.setItem('question-'+token,String(index));renderQuestion(true);updateNavigator()}
 function nextQuestion(){if(currentQuestion<total-1){setQuestion(currentQuestion+1);return}
  const unanswered=Array.from({length:total},(_,i)=>i).find(i=>!Number.isInteger(ans[i])||ans[i]<0||ans[i]>3);
  if(unanswered!==undefined){$('#submitHint').textContent=`Question ${unanswered+1} is unanswered. Complete it before submitting.`;setQuestion(unanswered);return}
