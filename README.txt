@@ -1,4 +1,12 @@
-CLC-101 exam website
+College examination website
+
+Student exams
+-------------
+Students choose AI/ML (AML-101), Cloud Computing (CLC-101), or AI Integrated Fintech
+(FTC-101), then enter their name, roll number, and stream. Each exam presents 50
+randomly selected questions from its subject bank and has a 90-minute timer. Roll
+numbers may be used once per subject. AI/ML and Fintech questions and answer keys are
+based on their PDFs in docs/.
 
 Run locally
 -----------

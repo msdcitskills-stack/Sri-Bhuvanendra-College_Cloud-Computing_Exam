@@ -1,0 +1,1002 @@
+[
+  {
+    "q": "AI stands for",
+    "o": [
+      "Advanced Internet",
+      "Applied Information",
+      "Artificial Intelligence",
+      "Automatic Intelligence"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Machine Learning is",
+    "o": [
+      "a part of AI",
+      "a database",
+      "a programming language",
+      "a type of hardware"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A system that learns patterns from data instead of fixed rules is using",
+    "o": [
+      "Machine Learning",
+      "a calculator",
+      "a spreadsheet formula",
+      "a printer"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Face unlock on a phone is an example of",
+    "o": [
+      "no AI",
+      "super AI",
+      "narrow AI",
+      "general AI"
+    ],
+    "a": 2
+  },
+  {
+    "q": "AI that can do any intellectual task like a human is called",
+    "o": [
+      "weak AI",
+      "rule-based AI",
+      "general AI",
+      "narrow AI"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which of these is an example of AI?",
+    "o": [
+      "a light switch",
+      "Google Maps suggesting a faster route",
+      "a calculator adding numbers",
+      "a printed timetable"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Learning from labelled examples (input with correct answer) is",
+    "o": [
+      "no learning",
+      "unsupervised learning",
+      "supervised learning",
+      "reinforcement learning"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Grouping customers without any labels is",
+    "o": [
+      "supervised learning",
+      "regression",
+      "unsupervised learning",
+      "reinforcement learning"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Learning by rewards and penalties, like a game-playing agent, is",
+    "o": [
+      "unsupervised learning",
+      "supervised learning",
+      "reinforcement learning",
+      "clustering"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Predicting the price of a house is a",
+    "o": [
+      "sorting task",
+      "regression task",
+      "classification task",
+      "clustering task"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Deciding whether an email is spam or not spam is a",
+    "o": [
+      "search task",
+      "classification task",
+      "regression task",
+      "clustering task"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Large language models such as chat assistants mainly learn by",
+    "o": [
+      "clustering only",
+      "manual rules only",
+      "self-supervised learning (predicting the next word)",
+      "reinforcement only"
+    ],
+    "a": 2
+  },
+  {
+    "q": "The first stage of the ML lifecycle is usually",
+    "o": [
+      "deploying the model",
+      "evaluating",
+      "collecting data",
+      "monitoring"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Cleaning and preparing data comes",
+    "o": [
+      "never",
+      "after monitoring",
+      "before building the model",
+      "after deployment"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Checking how well a model performs on test data is called",
+    "o": [
+      "installation",
+      "deployment",
+      "collection",
+      "evaluation"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Putting a trained model into real use is called",
+    "o": [
+      "training",
+      "deployment",
+      "labelling",
+      "sampling"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Watching a deployed model’s performance over time is",
+    "o": [
+      "monitoring",
+      "coding",
+      "cleaning",
+      "labelling"
+    ],
+    "a": 0
+  },
+  {
+    "q": "In ML, the input columns used to make a prediction are called",
+    "o": [
+      "labels",
+      "errors",
+      "outputs",
+      "features"
+    ],
+    "a": 3
+  },
+  {
+    "q": "The value we want the model to predict is called the",
+    "o": [
+      "loop",
+      "index",
+      "feature",
+      "target / label"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A model that uses a person’s data unfairly against one group shows",
+    "o": [
+      "accuracy",
+      "bias",
+      "speed",
+      "compression"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which is an ethical concern in AI?",
+    "o": [
+      "screen brightness",
+      "keyboard layout",
+      "privacy of personal data",
+      "font size"
+    ],
+    "a": 2
+  },
+  {
+    "q": "The AI canvas is used to",
+    "o": [
+      "plan an AI project (problem, data, users, risks)",
+      "draw pictures",
+      "write Python code",
+      "install software"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Anaconda is mainly used to",
+    "o": [
+      "install Python and data-science tools",
+      "edit photos",
+      "browse the web",
+      "send email"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Jupyter Notebook lets you",
+    "o": [
+      "write and run code in cells with notes",
+      "only play videos",
+      "only store passwords",
+      "only make slides"
+    ],
+    "a": 0
+  },
+  {
+    "q": "In Jupyter, to run the current cell you press",
+    "o": [
+      "Alt + F4",
+      "Shift + Enter",
+      "Ctrl + P",
+      "Esc + Q"
+    ],
+    "a": 1
+  },
+  {
+    "q": "A markdown cell in Jupyter is used for",
+    "o": [
+      "deleting files",
+      "notes and headings",
+      "running Python",
+      "installing packages"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Git is a",
+    "o": [
+      "Python library for charts",
+      "web browser",
+      "database",
+      "version control system"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Which command starts a new git repository?",
+    "o": [
+      "git new",
+      "git start",
+      "git init",
+      "git open"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which command saves a snapshot of staged changes?",
+    "o": [
+      "git commit -m \"message\"",
+      "git save",
+      "git push only",
+      "git store"
+    ],
+    "a": 0
+  },
+  {
+    "q": "VS Code is a",
+    "o": [
+      "code editor",
+      "spreadsheet",
+      "operating system",
+      "programming language"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Python was created by",
+    "o": [
+      "Dennis Ritchie",
+      "Guido van Rossum",
+      "James Gosling",
+      "Bill Gates"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which symbol starts a comment in Python?",
+    "o": [
+      "//",
+      "–",
+      "#",
+      "/*"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which function shows output on the screen?",
+    "o": [
+      "echo()",
+      "display()",
+      "print()",
+      "show()"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which function reads text typed by the user?",
+    "o": [
+      "get()",
+      "input()",
+      "read()",
+      "scan()"
+    ],
+    "a": 1
+  },
+  {
+    "q": "input() always returns a value of type",
+    "o": [
+      "str",
+      "float",
+      "int",
+      "bool"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which is a valid variable name?",
+    "o": [
+      "total_marks",
+      "2marks",
+      "total marks",
+      "for"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Python variable names are",
+    "o": [
+      "case-sensitive",
+      "numbers only",
+      "always capital",
+      "not case-sensitive"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the type of 3.5?",
+    "o": [
+      "str",
+      "int",
+      "bool",
+      "float"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the type of \"25\"?",
+    "o": [
+      "str",
+      "float",
+      "bool",
+      "int"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which function tells the type of a value?",
+    "o": [
+      "type()",
+      "is()",
+      "class()",
+      "kind()"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\nprint(10 + 5 * 2)",
+    "o": [
+      "25",
+      "30",
+      "15",
+      "20"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\nprint(7 // 2)",
+    "o": [
+      "3.5",
+      "3",
+      "1",
+      "4"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\nprint(7 % 2)",
+    "o": [
+      "1",
+      "0",
+      "3.5",
+      "3"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\nprint(7 / 2)",
+    "o": [
+      "3",
+      "3.5",
+      "4",
+      "3.0"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\nprint(2 ** 3)",
+    "o": [
+      "9",
+      "6",
+      "5",
+      "8"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\nprint(\"5\" + \"5\")",
+    "o": [
+      "error",
+      "10",
+      "55",
+      "\"55\""
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the output?\nprint(\"5\" * 3)",
+    "o": [
+      "5 5 5",
+      "error",
+      "15",
+      "555"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\nprint(int(\"5\") + 5)",
+    "o": [
+      "\"10\"",
+      "10",
+      "55",
+      "error"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\nprint(10 > 20)",
+    "o": [
+      "10",
+      "True",
+      "error",
+      "False"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\nprint(True and False)",
+    "o": [
+      "0",
+      "error",
+      "False",
+      "True"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the output?\nprint(not False)",
+    "o": [
+      "error",
+      "1",
+      "False",
+      "True"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Which operator checks \"not equal\"?",
+    "o": [
+      "=!",
+      "!=",
+      "=/=",
+      "<>"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\nx = 5\nx += 3\nprint(x)",
+    "o": [
+      "8",
+      "5",
+      "15",
+      "3"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\nprint(\"python\".upper())",
+    "o": [
+      "Python",
+      "PYTHON",
+      "python",
+      "pYTHON"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\nprint(len(\"Python\"))",
+    "o": [
+      "7",
+      "6",
+      "5",
+      "error"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\ns = \"Python\"\nprint(s[0])",
+    "o": [
+      "o",
+      "P",
+      "n",
+      "y"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\ns = \"Python\"\nprint(s[-1])",
+    "o": [
+      "n",
+      "o",
+      "P",
+      "error"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\ns = \"Python\"\nprint(s[0:3])",
+    "o": [
+      "Pyth",
+      "Pyt",
+      "yth",
+      "ytho"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\nprint(\"Python\"[::-1])",
+    "o": [
+      "error",
+      "Python",
+      "P",
+      "nohtyP"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\nprint(\" asha \".strip())",
+    "o": [
+      "\u00a0asha\u00a0",
+      "Asha",
+      "ASHA",
+      "asha"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\nprint(\"asha kumari\".title())",
+    "o": [
+      "asha kumari",
+      "Asha kumari",
+      "ASHA KUMARI",
+      "Asha Kumari"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\nname = \"Anu\"\nage = 25\nprint(f\"Name: {name}, Age: {age}\")",
+    "o": [
+      "Name: {name}, Age: {age}",
+      "Name: Anu, Age: 25",
+      "error",
+      "Anu 25"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\nmarks = 45\nif marks >= 40:\nprint(\"Pass\")\nelse:\nprint(\"Fail\")",
+    "o": [
+      "Fail",
+      "Pass",
+      "nothing",
+      "error"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\nm = 68\nif m >= 75:\nprint(\"A\")\nelif m >= 60:\nprint(\"B\")\nelif m >= 40:\nprint(\"C\")\nelse:\nprint(\"F\")",
+    "o": [
+      "F",
+      "A",
+      "C",
+      "B"
+    ],
+    "a": 3
+  },
+  {
+    "q": "In Python, a block of code under if is marked by",
+    "o": [
+      "the word end",
+      "semicolons",
+      "curly brackets { }",
+      "indentation (spaces)"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Which keyword is used for \"else if\" in Python?",
+    "o": [
+      "elseif",
+      "elif",
+      "else if",
+      "elsif"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\nfor i in range(3):\nprint(i, end=\" \")",
+    "o": [
+      "0 1 2 3",
+      "1 2 3",
+      "0 1 2",
+      "1 2"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the output?\nfor i in range(2, 10, 2):\nprint(i, end=\" \")",
+    "o": [
+      "2 3 4 5",
+      "2 4 6 8 10",
+      "2 4 6 8",
+      "0 2 4 6 8"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the output?\ntotal = 0\nfor i in range(1, 6):\ntotal += i\nprint(total)",
+    "o": [
+      "15",
+      "6",
+      "5",
+      "10"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\nn = 3\nwhile n > 0:\nprint(n, end=\" \")\nn -= 1",
+    "o": [
+      "3 2 1",
+      "1 2 3",
+      "3 2 1 0",
+      "loops forever"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which statement stops a loop immediately?",
+    "o": [
+      "exit",
+      "break",
+      "stop",
+      "continue"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which statement skips to the next round of the loop?",
+    "o": [
+      "continue",
+      "skip",
+      "pass",
+      "break"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\nfor i in range(1, 5):\nif i == 3:\nbreak\nprint(i, end=\" \")",
+    "o": [
+      "1 2 3",
+      "3",
+      "1 2",
+      "1 2 4"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the output?\nfor i in range(1, 5):\nif i == 3:\ncontinue\nprint(i, end=\" \")",
+    "o": [
+      "1 2",
+      "3",
+      "1 2 4",
+      "1 2 3 4"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which keyword is used to define a function?",
+    "o": [
+      "function",
+      "def",
+      "func",
+      "define"
+    ],
+    "a": 1
+  },
+  {
+    "q": "A function sends a value back using",
+    "o": [
+      "return",
+      "print",
+      "send",
+      "back"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\ndef square(n):\nreturn n * n\nprint(square(5))",
+    "o": [
+      "5",
+      "None",
+      "10",
+      "25"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\ndef greet(name):\nreturn \"Hello, \" + name\nprint(greet(\"Asha\"))",
+    "o": [
+      "Hello, name",
+      "Hello, Asha",
+      "error",
+      "Hello,"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the output?\ndef add(a, b):\nc = a + b\nprint(add(3, 4))",
+    "o": [
+      "error",
+      "7",
+      "0",
+      "None"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\ndef result(m, pass_mark=40):\nreturn \"Pass\" if m >= pass_mark else \"Fail\"\nprint(result(45))",
+    "o": [
+      "Pass",
+      "error",
+      "40",
+      "Fail"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\ndef result(m, pass_mark=40):\nreturn \"Pass\" if m >= pass_mark else \"Fail\"\nprint(result(45, 50))",
+    "o": [
+      "Pass",
+      "Fail",
+      "error",
+      "50"
+    ],
+    "a": 1
+  },
+  {
+    "q": "The values written in brackets when defining a function are called",
+    "o": [
+      "modules",
+      "comments",
+      "loops",
+      "parameters"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A docstring is",
+    "o": [
+      "a type of loop",
+      "an error message",
+      "a text in triple quotes that explains a function",
+      "a variable"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What does assert do?",
+    "o": [
+      "repeats code",
+      "defines a function",
+      "prints the value",
+      "checks a condition and raises an error if it is False"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What happens when this runs?\nassert 2 + 2 == 5",
+    "o": [
+      "prints 5",
+      "prints True",
+      "nothing happens",
+      "AssertionError"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What happens when this runs?\ndef square(n):\nreturn n * n\nassert square(3) == 9",
+    "o": [
+      "AssertionError",
+      "nothing happens (test passes)",
+      "SyntaxError",
+      "prints 9"
+    ],
+    "a": 1
+  },
+  {
+    "q": "pytest is used to",
+    "o": [
+      "install Python",
+      "run test functions automatically",
+      "draw charts",
+      "read CSV files"
+    ],
+    "a": 1
+  },
+  {
+    "q": "In pytest, a test function name must start with",
+    "o": [
+      "def_",
+      "test_",
+      "check_",
+      "run_"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which brackets create a list?",
+    "o": [
+      "< >",
+      "{ }",
+      "[ ]",
+      "( )"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the output?\nmarks = [10, 20, 30]\nprint(marks[1])",
+    "o": [
+      "20",
+      "30",
+      "10",
+      "error"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\nmarks = [10, 20, 30]\nprint(marks[-1])",
+    "o": [
+      "10",
+      "20",
+      "error",
+      "30"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\nnums = [5, 8, 2]\nnums.append(7)\nprint(len(nums))",
+    "o": [
+      "3",
+      "error",
+      "4",
+      "5"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the output?\nnums = [5, 8, 2]\nnums.sort()\nprint(nums)",
+    "o": [
+      "[2, 5, 8]",
+      "None",
+      "[8, 5, 2]",
+      "[5, 8, 2]"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\nmarks = [10, 20, 30]\nprint(marks[1:])",
+    "o": [
+      "[10, 20, 30]",
+      "[20]",
+      "[10, 20]",
+      "[20, 30]"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\nnums = [5, 8, 2]\nprint(max(nums), min(nums), sum(nums))",
+    "o": [
+      "8 2 15",
+      "error",
+      "15 2 8",
+      "2 8 15"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\nprint([x * 2 for x in [1, 2, 3]])",
+    "o": [
+      "[1, 2, 3]",
+      "[2, 4, 6]",
+      "[1, 4, 9]",
+      "error"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which method removes the last item of a list and returns it?",
+    "o": [
+      "pop()",
+      "remove()",
+      "cut()",
+      "delete()"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\nprint(\"Asha\" in [\"Ravi\", \"Asha\", \"Meena\"])",
+    "o": [
+      "True",
+      "1",
+      "False",
+      "error"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the output?\na = [1, 2, 3]\na[1] = 99\nprint(a)",
+    "o": [
+      "error",
+      "[99, 2, 3]",
+      "[1, 2, 99]",
+      "[1, 99, 3]"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the output?\nprint([1, 2] + [3, 4])",
+    "o": [
+      "error",
+      "[4, 6]",
+      "[1, 2, [3, 4]]",
+      "[1, 2, 3, 4]"
+    ],
+    "a": 3
+  }
+]

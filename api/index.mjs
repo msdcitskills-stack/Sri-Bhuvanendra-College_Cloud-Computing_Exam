@@ -1,10 +1,9 @@
-import { createRequire } from 'node:module';
 import { createClient } from '@tursodatabase/serverless/compat';
 import { createApiHandler } from '../lib/api-handler.mjs';
 import { createTursoStore } from '../lib/turso-store.mjs';
+import subjectsModule from '../lib/subjects.js';
 
-const require = createRequire(import.meta.url);
-const bank = require('../questions.json');
+const { SUBJECTS } = subjectsModule;
 let store;
 
 async function getStore() {
@@ -22,7 +21,7 @@ async function getStore() {
   return store;
 }
 
-const handle = createApiHandler({ getStore, bank });
+const handle = createApiHandler({ getStore, subjects: SUBJECTS });
 
 export default {
   fetch(request) {

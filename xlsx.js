@@ -11,8 +11,8 @@ function zip(files){const out=[],dir=[];let off=0;
 
 function createXlsx(rows){
  const esc=v=>String(v).replace(/[\x00-\x1f]/g,' ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
- const fields=['name','roll','stream','status','answered','score','started','submitted','minutes'];
- const data=[['Full Name','Roll No','Stream','Status','Answered','Score (of 50)','Started','Submitted','Minutes'],...rows.map(r=>fields.map(field=>r[field]??''))];
+ const fields=['name','roll','stream','subjectName','status','answered','score','started','submitted','minutes'];
+ const data=[['Full Name','Roll No','Stream','Subject','Status','Answered','Score (of 50)','Started','Submitted','Minutes'],...rows.map(r=>fields.map(field=>r[field]??''))];
  const sheet=data.map(r=>'<row>'+r.map(v=>typeof v==='number'?`<c><v>${v}</v></c>`:`<c t="inlineStr"><is><t>${esc(v)}</t></is></c>`).join('')+'</row>').join('');
  const x='<?xml version="1.0" encoding="UTF-8"?>',r='http://schemas.openxmlformats.org/',m=r+'spreadsheetml/2006/main',o=r+'officeDocument/2006/relationships',ct='application/vnd.openxmlformats-officedocument.spreadsheetml.';
  const rel=(t,to)=>`${x}<Relationships xmlns="${r}package/2006/relationships"><Relationship Id="rId1" Type="${o}/${t}" Target="${to}"/></Relationships>`;
@@ -20,7 +20,7 @@ function createXlsx(rows){
   ['_rels/.rels',rel('officeDocument','xl/workbook.xml')],
   ['xl/workbook.xml',`${x}<workbook xmlns="${m}" xmlns:r="${o}"><sheets><sheet name="Results" sheetId="1" r:id="rId1"/></sheets></workbook>`],
   ['xl/_rels/workbook.xml.rels',rel('worksheet','worksheets/sheet1.xml')],
-  ['xl/worksheets/sheet1.xml',`${x}<worksheet xmlns="${m}"><cols><col min="1" max="9" width="20" customWidth="1"/></cols><sheetData>${sheet}</sheetData></worksheet>`]])
+  ['xl/worksheets/sheet1.xml',`${x}<worksheet xmlns="${m}"><cols><col min="1" max="10" width="20" customWidth="1"/></cols><sheetData>${sheet}</sheetData></worksheet>`]])
 }
 
 module.exports={createXlsx};

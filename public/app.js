@@ -1,5 +1,10 @@
 const $=s=>document.querySelector(s);
-let token=localStorage.getItem('exam'),ans={},end=0,total=0,tick,sending=false,adminKey=null,pendingDeleteRoll=null,pollTimer,refreshing=false;
+let token=localStorage.getItem('exam'),ans={},questions=[],currentQuestion=0,end=0,total=0,tick,sending=false,adminKey=null,pendingDeleteRoll=null,pendingDeleteSubject=null,pollTimer,refreshing=false,selectedSubject=null;
+const SUBJECTS={
+ 'CLC-101':{label:'Cloud Computing',title:'Foundations of Cloud Computing'},
+ 'AML-101':{label:'AI/ML',title:'Foundations of AI, Python and Data Handling'},
+ 'FTC-101':{label:'AI Integrated Fintech',title:'AI Integrated Fintech'}
+};
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 async function readJsonResponse(r){
  let d;try{d=JSON.parse(await r.text())}
@@ -8,25 +13,64 @@ async function readJsonResponse(r){
 async function api(path,body){return readJsonResponse(await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}))}
 async function adminGet(path){return readJsonResponse(await fetch('/api/'+path,{headers:{Authorization:`Bearer ${adminKey}`},cache:'no-store'}))}
 function show(id){['intro','exam','done'].forEach(s=>$('#'+s).hidden=s!==id);scrollTo(0,0)}
+function showSubjectPicker(){if(!$('#subjectPicker').open)$('#subjectPicker').showModal()}
+function selectSubject(code){
+ selectedSubject=code;const subject=SUBJECTS[code];
+ $('#introTitle').textContent=subject.title;$('#introDetail').textContent=`${code} examination · 50 questions · 90 minutes`;
+ $('#examSubject').textContent=`${code} EXAMINATION`;$('#examTitle').textContent=`${subject.label} examination`;
+ $('#joinSubject').textContent=`${subject.label} · ${code}. The 90-minute timer starts as soon as you continue.`;
+ document.title=`${subject.label} Examination`;
+ $('#subjectPicker').close();show('intro');$('#open').focus()
+}
 
 function load(d){token=d.token;localStorage.setItem('exam',token);
  if(d.done)return show('done');
- const saved=JSON.parse(localStorage.getItem('ans-'+token)||'{}');ans={...d.ans,...saved};total=d.questions.length;end=Date.now()+d.left;
- $('#list').replaceChildren(...d.questions.map((q,i)=>el('fieldset',{id:'q'+i},el('legend',{},
+ selectedSubject=SUBJECTS[d.subject]?d.subject:'CLC-101';selectSubject(selectedSubject);
+ const saved=JSON.parse(localStorage.getItem('ans-'+token)||'{}'),remembered=Number(localStorage.getItem('question-'+token));
+ ans={...d.ans,...saved};questions=d.questions;total=questions.length;
+ currentQuestion=Number.isInteger(remembered)&&remembered>=0&&remembered<total?remembered:0;end=Date.now()+d.left;
+ $('#nav').replaceChildren(...questions.map((_,i)=>el('button',{type:'button',textContent:String(i+1),className:'',onclick:()=>setQuestion(i)})));
+ $('#who').textContent=`${d.name}, ${d.roll}`;show('exam');renderQuestion();updateNavigator();progress();
+ clearInterval(tick);tick=setInterval(clock,500);clock()}
+
+function renderQuestion(){const q=questions[currentQuestion],i=currentQuestion;
+ const fieldset=el('fieldset',{className:'question-card'},el('legend',{},
   el('span',{className:'q-index',textContent:`QUESTION ${String(i+1).padStart(2,'0')}`}),
-  el('span',{className:'q-prompt',textContent:q.q})),
+  el('span',{className:'q-prompt',id:'questionPrompt',textContent:q.q,tabIndex:-1})),
   ...q.o.map((text,j)=>el('label',{className:'opt'},
    el('span',{className:'opt-key',textContent:String.fromCharCode(65+j),ariaHidden:true}),
    el('span',{className:'opt-text',textContent:text}),
-   el('input',{type:'radio',name:'q'+i,checked:ans[i]===j,onchange:()=>pick(i,j)}))))));
- $('#nav').replaceChildren(...d.questions.map((_,i)=>el('a',{href:'#q'+i,textContent:i+1,className:i in ans?'on':'',ariaLabel:`Go to question ${i+1}`})));
- $('#who').textContent=`${d.name}, ${d.roll}`;show('exam');progress();clearInterval(tick);tick=setInterval(clock,500);clock()}
+   el('input',{type:'radio',name:'q'+i,checked:ans[i]===j,onchange:()=>pick(i,j)}))));
+ $('#list').replaceChildren(fieldset);
+ $('#previousQuestion').disabled=i===0;
+ $('#nextQuestion').textContent=i===total-1?'Review & submit':'Next question →';
+ $('#nextQuestion').setAttribute('aria-label',i===total-1?'Review and submit the exam':'Go to the next question');
+ $('#questionPosition').textContent=`Question ${i+1} of ${total}`;
+ $('#questionPrompt').focus({preventScroll:true})}
+
+function updateNavigator(){Array.from($('#nav').children).forEach((button,i)=>{
+  const answered=Number.isInteger(ans[i])&&ans[i]>=0&&ans[i]<=3;
+  button.className=[answered?'on':'',i===currentQuestion?'current':''].filter(Boolean).join(' ');
+  button.setAttribute('aria-label',`Question ${i+1}${answered?', answered':', not answered'}`);
+  if(i===currentQuestion){
+   button.setAttribute('aria-current','step');
+   if(matchMedia('(max-width: 820px)').matches)button.scrollIntoView({block:'nearest',inline:'center',
+    behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+  }else button.removeAttribute('aria-current')
+ })}
+function setQuestion(index){if(!Number.isInteger(index)||index<0||index>=total)return;
+ currentQuestion=index;localStorage.setItem('question-'+token,String(index));renderQuestion();updateNavigator()}
+function nextQuestion(){if(currentQuestion<total-1){setQuestion(currentQuestion+1);return}
+ const unanswered=Array.from({length:total},(_,i)=>i).find(i=>!Number.isInteger(ans[i])||ans[i]<0||ans[i]>3);
+ if(unanswered!==undefined){$('#submitHint').textContent=`Question ${unanswered+1} is unanswered. Complete it before submitting.`;setQuestion(unanswered);return}
+ openSubmitConfirmation()}
+function openSubmitConfirmation(){$('#warn').textContent='You have answered all questions. After submission, your answers cannot be changed.';$('#confirm').returnValue='';$('#confirm').showModal()}
 
 function answeredCount(){return Array.from({length:total},(_,i)=>Number.isInteger(ans[i])&&ans[i]>=0&&ans[i]<=3).filter(Boolean).length}
 function progress(){const n=answeredCount(),complete=n===total;$('#count').textContent=`${n} of ${total}`;$('#fill').style.width=n/total*100+'%';
  const bar=$('.bar');bar.setAttribute('aria-valuemax',total);bar.setAttribute('aria-valuenow',n);
  $('#submit').disabled=!complete||sending;$('#submitHint').textContent=complete?'All questions answered. You can submit the exam.':`Answer all ${total} questions to enable submission.`}
-function pick(i,j){ans[i]=j;localStorage.setItem('ans-'+token,JSON.stringify(ans));$('#nav').children[i].className='on';progress();
+function pick(i,j){ans[i]=j;localStorage.setItem('ans-'+token,JSON.stringify(ans));updateNavigator();progress();
  api('save',{token,ans}).then(d=>{$('#net').textContent='';if(d.done)finished()}).catch(()=>$('#net').textContent='Connection lost. Your answers are kept on this device.')}
 function clock(){const s=Math.max(0,Math.ceil((end-Date.now())/1000)),c=$('#clock');
  c.textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');c.classList.toggle('low',s<=300);if(!s)submit(true)}
@@ -39,19 +83,24 @@ async function submit(timeExpired=false){if(sending)return;
   else{$('#net').textContent='Could not submit yet. Retrying, keep this page open.';setTimeout(()=>submit(timeExpired),3000)}}
  finally{sending=false;progress()}}
 
-$('#open').onclick=()=>$('#join').showModal();
+document.querySelectorAll('.subject-option').forEach(button=>{
+ button.onclick=()=>selectSubject(button.dataset.subject)
+});
+$('#open').onclick=()=>{if(!selectedSubject){showSubjectPicker();return}$('#join').showModal()};
 $('#join form').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('.primary');b.disabled=true;
- try{load(await api('start',Object.fromEntries(new FormData(e.target))));$('#join').close();e.target.reset()}
+ try{load(await api('start',{...Object.fromEntries(new FormData(e.target)),subject:selectedSubject}));$('#join').close();e.target.reset()}
  catch(x){e.target.querySelector('.err').textContent=x.message}b.disabled=false};
-$('#submit').onclick=()=>{$('#warn').textContent='You cannot change your answers after submitting.';$('#confirm').returnValue='';$('#confirm').showModal()};
+$('#previousQuestion').onclick=()=>setQuestion(currentQuestion-1);
+$('#nextQuestion').onclick=nextQuestion;
+$('#submit').onclick=openSubmitConfirmation;
 $('#confirm').onclose=()=>{if($('#confirm').returnValue==='yes')submit()};
-$('#next').onclick=()=>{localStorage.removeItem('ans-'+token);localStorage.removeItem('exam');token=null;show('intro')};
+$('#next').onclick=()=>{localStorage.removeItem('ans-'+token);localStorage.removeItem('question-'+token);localStorage.removeItem('exam');token=null;selectedSubject=null;document.title='College Examinations';$('#introTitle').textContent='Choose your examination';$('#introDetail').textContent='50 questions, 90 minutes.';show('intro');showSubjectPicker()};
 
 let data=[];
 function table(){const f=$('#find').value.toLowerCase();
  $('#stats').textContent=`${data.length} students, ${data.filter(r=>r.status!=='In progress').length} finished`;
- $('#tbody').replaceChildren(...data.filter(r=>`${r.name} ${r.roll} ${r.stream}`.toLowerCase().includes(f)).map(r=>{
-  const cells=[r.name,r.roll,r.stream,r.status,r.answered,r.score,r.started,r.submitted,r.minutes].map(v=>el('td',{textContent:v==null?'':v}));
+ $('#tbody').replaceChildren(...data.filter(r=>`${r.name} ${r.roll} ${r.stream} ${r.subjectName}`.toLowerCase().includes(f)).map(r=>{
+  const cells=[r.name,r.roll,r.stream,r.subjectName,r.status,r.answered,r.score,r.started,r.submitted,r.minutes].map(v=>el('td',{textContent:v==null?'':v}));
   const actions=el('td',{className:'row-actions'},
    el('button',{type:'button',className:'ghost row-action',textContent:'Edit',onclick:()=>editStudent(r)}),
    el('button',{type:'button',className:'row-action danger',textContent:'Delete',onclick:()=>confirmDelete(r)}));
@@ -66,10 +115,11 @@ function adminActionError(error){return error.status===404&&error.message==='Ses
  ?'The exam server is running an older version. Restart it, then log in again.'
  :error.message}
 function editStudent(r){const form=$('#editForm');form.dataset.originalRoll=r.roll;
+ form.dataset.subject=r.subject||'CLC-101';
  form.elements.namedItem('name').value=r.name;form.elements.namedItem('newRoll').value=r.roll;form.elements.namedItem('stream').value=r.stream;
  form.querySelector('.err').textContent='';$('#editStudent').showModal()}
-function confirmDelete(r){pendingDeleteRoll=r.roll;$('#deleteTarget').textContent=`${r.name} (${r.roll}) - ${r.stream}`;
- $('#deleteWarning').textContent=r.status==='In progress'?'This ends the active exam and lets this roll number start again.':'This permanently removes the result and lets this roll number start a new exam.';
+function confirmDelete(r){pendingDeleteRoll=r.roll;pendingDeleteSubject=r.subject||'CLC-101';$('#deleteTarget').textContent=`${r.name} (${r.roll}) - ${r.stream} - ${r.subjectName}`;
+ $('#deleteWarning').textContent=r.status==='In progress'?`This ends the active exam and lets this roll number start ${r.subjectName} again.`:`This permanently removes the result and lets this roll number start ${r.subjectName} again.`;
  $('#deleteForm').querySelector('.err').textContent='';$('#deleteConfirm').showModal()}
 $('#find').oninput=table;
 $('#adminBtn').onclick=()=>$('#login').showModal();
@@ -80,23 +130,24 @@ $('#login form').onsubmit=async e=>{e.preventDefault();const err=e.target.queryS
 $('#dl').onclick=async e=>{e.preventDefault();
  try{const response=await fetch('/api/export',{headers:{Authorization:`Bearer ${adminKey}`},cache:'no-store'});
   if(!response.ok){let result;try{result=await response.json()}catch{result={}}throw Object.assign(new Error(result.error||'Could not download the results.'),{status:response.status})}
-  const url=URL.createObjectURL(await response.blob()),link=document.createElement('a');link.href=url;link.download='CLC-101-results.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  const url=URL.createObjectURL(await response.blob()),link=document.createElement('a');link.href=url;link.download='exam-results.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  catch(error){setAdminMessage(error.message,'error')}};
-$('#editForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('[type=submit]'),err=form.querySelector('.err'),originalRoll=form.dataset.originalRoll;
+$('#editForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('[type=submit]'),err=form.querySelector('.err'),originalRoll=form.dataset.originalRoll,subject=form.dataset.subject;
  const changes={name:form.elements.namedItem('name').value,newRoll:form.elements.namedItem('newRoll').value,stream:form.elements.namedItem('stream').value};
  button.disabled=true;err.textContent='';
- try{await api('admin/update',{key:adminKey,roll:originalRoll,...changes});
-  const student=data.find(r=>r.roll===originalRoll);if(student)Object.assign(student,{name:changes.name.trim(),roll:changes.newRoll.trim(),stream:changes.stream.trim()});
+ try{await api('admin/update',{key:adminKey,roll:originalRoll,subject,...changes});
+  const student=data.find(r=>r.roll===originalRoll&&r.subject===subject);if(student)Object.assign(student,{name:changes.name.trim(),roll:changes.newRoll.trim(),stream:changes.stream.trim()});
   table();setAdminMessage('Student details updated.');$('#editStudent').close()}
  catch(x){err.textContent=adminActionError(x)}
  finally{button.disabled=false}};
 $('#deleteForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('[type=submit]'),err=form.querySelector('.err'),roll=pendingDeleteRoll;
  if(!roll){err.textContent='Select a student record to delete.';return}
  button.disabled=true;err.textContent='';
- try{await api('admin/delete',{key:adminKey,roll});data=data.filter(r=>r.roll!==roll);table();setAdminMessage('Student record deleted.');$('#deleteConfirm').close()}
+ try{await api('admin/delete',{key:adminKey,roll,subject:pendingDeleteSubject});data=data.filter(r=>r.roll!==roll||r.subject!==pendingDeleteSubject);table();setAdminMessage('Student record deleted.');$('#deleteConfirm').close()}
  catch(x){err.textContent=adminActionError(x)}
  finally{button.disabled=false}};
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('#deleteConfirm').onclose=()=>{pendingDeleteRoll=null};
+$('#deleteConfirm').onclose=()=>{pendingDeleteRoll=null;pendingDeleteSubject=null};
 $('#board').onclose=()=>{clearInterval(pollTimer);pollTimer=null;adminKey=null;data=[];$('#tbody').replaceChildren();setAdminMessage('')};
-if(token)api('resume',{token}).then(load).catch(e=>{if(e.status===404)localStorage.removeItem('exam')});
+if(token)api('resume',{token}).then(load).catch(e=>{if(e.status===404){localStorage.removeItem('exam');token=null;showSubjectPicker()}});
+else showSubjectPicker();

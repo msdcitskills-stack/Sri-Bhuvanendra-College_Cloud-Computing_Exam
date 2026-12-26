@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CLC-101 Examination</title>
+<title>College Examinations</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
 <div class="bg"></div><div class="dots"></div>
@@ -12,23 +12,35 @@
  </div>
 </header>
 <main>
- <section id="intro" class="hero"><h1>Foundations of Cloud Computing</h1><p>CLC-101 examination. 50 questions, 90 minutes.</p><button id="open" class="primary">Enter exam</button></section>
+ <section id="intro" class="hero"><p class="hero-kicker">MANIPAL SKILL DEVELOPMENT CENTER</p><h1 id="introTitle">Choose your examination</h1><p id="introDetail">50 questions, 90 minutes.</p><button id="open" class="primary">Enter exam</button></section>
  <section id="exam" hidden>
   <div class="exam-content">
-   <div class="exam-heading"><div><p class="eyebrow">CLC-101 EXAMINATION</p><h1>Exam in progress</h1></div><p id="who"></p></div>
+   <div class="exam-heading"><div><p id="examSubject" class="eyebrow">CLC-101 EXAMINATION</p><h1 id="examTitle">Examination in progress</h1></div><p id="who"></p></div>
    <div id="list"></div>
+   <div class="question-controls" aria-label="Question controls">
+    <button id="previousQuestion" class="ghost" type="button">← Previous</button>
+    <p id="questionPosition" aria-live="polite"></p>
+    <button id="nextQuestion" class="primary" type="button">Next question →</button>
+   </div>
   </div>
   <aside class="glass exam-panel" aria-label="Exam status">
    <div class="timer-head"><div><p class="panel-label">Time remaining</p><div id="clock" role="timer" aria-live="off">90:00</div></div><span class="exam-status"><i></i>In progress</span></div>
    <div class="progress-block"><div class="progress-heading"><span>Answered</span><strong id="count"></strong></div><div class="bar" role="progressbar" aria-label="Exam progress" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><i id="fill"></i></div></div>
-   <p class="nav-heading">Question navigator</p><nav id="nav" aria-label="Question navigator"></nav>
+   <p class="nav-heading">Jump to question</p><nav id="nav" aria-label="Question navigator"></nav>
    <div class="nav-key" aria-hidden="true"><span><i class="key-dot answered"></i>Answered</span><span><i class="key-dot"></i>Not answered</span></div>
    <p id="net" role="status" aria-live="polite"></p><p id="submitHint" class="submit-hint" aria-live="polite"></p><button id="submit" class="primary" disabled>Submit exam</button>
   </aside>
  </section>
  <section id="done" class="hero" hidden><h1>Your answers are in.</h1><p>Your exam has been submitted. You may close this window.</p><button id="next" class="ghost">Next student</button></section>
 </main>
-<dialog id="join"><form><h2>Before you begin</h2><p>The 90-minute timer starts as soon as you continue.</p>
+<dialog id="subjectPicker" class="subject-picker" aria-labelledby="subjectTitle"><div class="picker-heading"><p class="eyebrow">EXAM PORTAL</p><h2 id="subjectTitle">Choose your examination</h2><p>Select a subject to continue. Each exam has 50 questions and a 90-minute limit.</p></div>
+ <div class="subject-options">
+  <button type="button" class="subject-option" data-subject="AML-101"><span class="subject-mark">AI</span><span class="subject-info"><strong>AI/ML</strong><small>Foundations of AI, Python and Data Handling</small><em>AML-101 <i>·</i> 50 questions <i>·</i> 90 minutes</em></span><span class="subject-arrow" aria-hidden="true">›</span></button>
+  <button type="button" class="subject-option" data-subject="CLC-101"><span class="subject-mark cloud-mark">CC</span><span class="subject-info"><strong>Cloud Computing</strong><small>Foundations of Cloud Computing</small><em>CLC-101 <i>·</i> 50 questions <i>·</i> 90 minutes</em></span><span class="subject-arrow" aria-hidden="true">›</span></button>
+  <button type="button" class="subject-option" data-subject="FTC-101"><span class="subject-mark">FT</span><span class="subject-info"><strong>AI Integrated Fintech</strong><small>FTC-101 examination</small><em>FTC-101 <i>·</i> 50 questions <i>·</i> 90 minutes</em></span><span class="subject-arrow" aria-hidden="true">›</span></button>
+ </div>
+</dialog>
+<dialog id="join"><form><h2>Before you begin</h2><p id="joinSubject">The 90-minute timer starts as soon as you continue.</p>
  <label>Full Name<input name="name" required maxlength="60" autocomplete="off"></label>
  <label>Roll No<input name="roll" required maxlength="30" autocomplete="off"></label>
  <label>Stream<input name="stream" required maxlength="40" placeholder="For example, BCA"></label>
@@ -36,7 +48,7 @@
 <dialog id="confirm"><form method="dialog"><h2>Submit your exam?</h2><p id="warn"></p><button class="ghost" value="">Keep working</button> <button class="primary" value="yes">Submit exam</button></form></dialog>
 <dialog id="login"><form><h2>Admin login</h2><label>Password<input type="password" name="password" required></label><p class="err"></p><button class="primary">Log in</button> <button type="button" class="ghost close">Cancel</button></form></dialog>
 <dialog id="board"><div class="top"><h2>Live submissions</h2><span><a id="dl" class="primary">Download Excel</a> <button class="ghost close">Close</button></span></div>
- <p id="stats"></p><p id="adminMessage" role="status" aria-live="polite"></p><input id="find" placeholder="Search name, roll no or stream"><div class="scroll"><table><thead><tr><th>Name</th><th>Roll No</th><th>Stream</th><th>Status</th><th>Answered</th><th>Score</th><th>Started</th><th>Submitted</th><th>Minutes</th><th>Actions</th></tr></thead><tbody id="tbody"></tbody></table></div></dialog>
+ <p id="stats"></p><p id="adminMessage" role="status" aria-live="polite"></p><input id="find" placeholder="Search name, roll no, stream or subject"><div class="scroll"><table><thead><tr><th>Name</th><th>Roll No</th><th>Stream</th><th>Subject</th><th>Status</th><th>Answered</th><th>Score / 50</th><th>Started</th><th>Submitted</th><th>Minutes</th><th>Actions</th></tr></thead><tbody id="tbody"></tbody></table></div></dialog>
 <dialog id="editStudent"><form id="editForm"><h2>Edit student details</h2><p>Update the student's name, roll number, or stream.</p>
  <label>Full Name<input name="name" required maxlength="60" autocomplete="off"></label>
  <label>Roll No<input name="newRoll" required maxlength="30" autocomplete="off"></label>

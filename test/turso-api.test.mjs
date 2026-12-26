@@ -10,6 +10,8 @@ import { createTursoStore } from '../lib/turso-store.mjs';
 const require = createRequire(import.meta.url);
 const Database = require('better-sqlite3');
 const bank = require('../questions.json');
+const aiMlBank = require('../ai-ml-questions.json');
+const fintechBank = require('../ftc101-questions.json');
 
 function createSqliteCompatibleClient(databasePath) {
   const database = new Database(databasePath);
@@ -65,6 +67,29 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
   const exam = await started.json();
   assert.equal(exam.questions.length, 50);
   assert.equal((await post(handler, 'start', { name: 'Duplicate', roll: 't 101', stream: 'BCA' })).status, 409);
+  const aiMlStarted = await post(handler, 'start', {
+    name: 'Student', roll: 'T101', stream: 'BCA', subject: 'AML-101'
+  });
+  assert.equal(aiMlStarted.status, 200);
+  const aiMlExam = await aiMlStarted.json();
+  assert.equal(aiMlExam.subject, 'AML-101');
+  assert.equal(aiMlExam.questions.length, 50);
+  assert.ok(aiMlExam.questions.every(question => aiMlBank.some(item => item.q === question.q)));
+  assert.equal((await post(handler, 'start', {
+    name: 'Duplicate', roll: 't 101', stream: 'BCA', subject: 'AML-101'
+  })).status, 409);
+  const fintechStarted = await post(handler, 'start', {
+    name: 'Student', roll: 'T101', stream: 'BCA', subject: 'FTC-101'
+  });
+  assert.equal(fintechStarted.status, 200);
+  const fintechExam = await fintechStarted.json();
+  assert.equal(fintechExam.subject, 'FTC-101');
+  assert.equal(fintechExam.questions.length, 50);
+  assert.ok(fintechExam.questions.every(question => fintechBank.some(item => item.q === question.q)));
+  assert.equal(new Set(fintechExam.questions.map(question => question.q)).size, 50);
+  assert.equal((await post(handler, 'start', {
+    name: 'Duplicate', roll: 't 101', stream: 'BCA', subject: 'FTC-101'
+  })).status, 409);
 
   const blocked = await post(handler, 'submit', { token: exam.token, ans: { 0: 1 } });
   assert.equal(blocked.status, 400);
@@ -76,6 +101,20 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
   });
   assert.equal(submission.status, 200);
   assert.deepEqual(await submission.json(), { done: true });
+  const aiMlAnswers = Object.fromEntries(aiMlExam.questions.map((question, index) => {
+    const original = aiMlBank.find(item => item.q === question.q);
+    return [index, question.o.indexOf(original.o[original.a])];
+  }));
+  assert.deepEqual(await (await post(handler, 'submit', {
+    token: aiMlExam.token, ans: aiMlAnswers
+  })).json(), { done: true });
+  const fintechAnswers = Object.fromEntries(fintechExam.questions.map((question, index) => {
+    const original = fintechBank.find(item => item.q === question.q);
+    return [index, question.o.indexOf(original.o[original.a])];
+  }));
+  assert.deepEqual(await (await post(handler, 'submit', {
+    token: fintechExam.token, ans: fintechAnswers
+  })).json(), { done: true });
 
   const raw = new Database(path.join(directory, 'turso-test.sqlite'), { readonly: true });
   const tokenHash = raw.prepare('SELECT token_hash FROM exam_sessions').get().token_hash;
@@ -89,11 +128,13 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
     headers: { Authorization: `Bearer ${key}` }
   }));
   const rows = await rowsResponse.json();
-  assert.equal(rows[0].roll, 'T101');
-  assert.equal(rows[0].answered, 50);
+  assert.equal(rows.length, 3);
+  assert.equal(rows.find(row => row.subject === 'CLC-101').answered, 50);
+  assert.equal(rows.find(row => row.subject === 'AML-101').score, 50);
+  assert.equal(rows.find(row => row.subject === 'FTC-101').score, 50);
 
   const edited = await post(handler, 'admin/update', {
-    key, roll: 'T101', name: 'Edited Student', newRoll: 'T102', stream: 'Cloud'
+    key, roll: 'T101', subject: 'CLC-101', name: 'Edited Student', newRoll: 'T102', stream: 'Cloud'
   });
   assert.equal(edited.status, 200);
   const workbook = await handler(new Request('https://example.test/api/index?endpoint=export', {
@@ -102,8 +143,12 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
   assert.equal(workbook.status, 200);
   assert.equal(Buffer.from(await workbook.arrayBuffer()).subarray(0, 2).toString(), 'PK');
 
-  const deleted = await post(handler, 'admin/delete', { key, roll: 'T102' });
+  const deleted = await post(handler, 'admin/delete', { key, roll: 'T102', subject: 'CLC-101' });
   assert.equal(deleted.status, 200);
+  const aiMlDeleted = await post(handler, 'admin/delete', { key, roll: 'T101', subject: 'AML-101' });
+  assert.equal(aiMlDeleted.status, 200);
+  const fintechDeleted = await post(handler, 'admin/delete', { key, roll: 'T101', subject: 'FTC-101' });
+  assert.equal(fintechDeleted.status, 200);
   const emptyRows = await handler(new Request('https://example.test/api/index?endpoint=rows', {
     headers: { Authorization: `Bearer ${key}` }
   }));

@@ -1,0 +1,1002 @@
+[
+  {
+    "q": "Which of the following is a financial institution?",
+    "o": [
+      "A commercial bank",
+      "A money transfer",
+      "A government bond",
+      "A savings deposit"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which type of bank is owned by its members?",
+    "o": [
+      "A payments bank",
+      "A co-operative bank",
+      "A regional rural bank",
+      "A small finance bank"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which instrument does the Government of India use for short-term borrowing?",
+    "o": [
+      "An equity share",
+      "A Treasury bill",
+      "A certificate of deposit",
+      "Commercial paper"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which investment gives its holder part ownership of a company?",
+    "o": [
+      "A fixed deposit",
+      "A Treasury bill",
+      "An equity share",
+      "A corporate bond"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is a company’s first public offer of shares called?",
+    "o": [
+      "A bond repayment",
+      "A secondary market trade",
+      "A dividend payment",
+      "An initial public offering"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Which regulator oversees mutual funds in India?",
+    "o": [
+      "SEBI",
+      "PFRDA",
+      "IRDAI",
+      "RBI"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which regulator oversees the National Pension System?",
+    "o": [
+      "IRDAI",
+      "PFRDA",
+      "SEBI",
+      "RBI"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is a general rise in prices over time called?",
+    "o": [
+      "Compounding",
+      "Liquidity",
+      "Inflation",
+      "Amortisation"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the rate banks pay to borrow short- term funds from the RBI against approved securities?",
+    "o": [
+      "Cash Reserve Ratio",
+      "Repo rate",
+      "Statutory Liquidity Ratio",
+      "Savings deposit rate"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which payment system processes transfers in half-hourly batches?",
+    "o": [
+      "NEFT",
+      "IMPS",
+      "RTGS",
+      "UPI"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which account is designed for frequent business payments and usually earns no interest?",
+    "o": [
+      "A savings account",
+      "A fixed deposit",
+      "A current account",
+      "A recurring deposit"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which deposit lets a customer save a fixed sum every month for an agreed period?",
+    "o": [
+      "A lump-sum fixed deposit",
+      "A recurring deposit",
+      "A current account",
+      "A salary account"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which accounts make up CASA deposits?",
+    "o": [
+      "Savings and recurring deposit accounts",
+      "Current and savings accounts",
+      "Current and fixed deposit accounts",
+      "Fixed and recurring deposit accounts"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the main purpose of KYC when opening a bank account?",
+    "o": [
+      "To verify the customer’s identity",
+      "To set the account balance",
+      "To fix the loan interest rate",
+      "To calculate monthly savings"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the original amount borrowed called?",
+    "o": [
+      "Processing fee",
+      "Interest",
+      "Principal",
+      "Instalment"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which facility lets a customer spend more than the account balance up to an approved limit?",
+    "o": [
+      "An overdraft",
+      "A recurring deposit",
+      "A fixed deposit",
+      "A prepaid card"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the release of loan funds to a borrower called?",
+    "o": [
+      "Sanction",
+      "Disbursement",
+      "Repayment",
+      "Verification"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which system keeps a bank’s account records up to date across branches and ATMs?",
+    "o": [
+      "Core banking solution",
+      "Invoice matching tool",
+      "Credit rating system",
+      "Loan comparison portal"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Who normally counts and records cash at a bank counter?",
+    "o": [
+      "A fund manager",
+      "An insurance agent",
+      "A stockbroker",
+      "A teller"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Which card draws money directly from a linked bank account when used for a purchase?",
+    "o": [
+      "A prepaid card",
+      "A credit card",
+      "A gift card",
+      "A debit card"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Which type of mutual fund invests mainly in company shares?",
+    "o": [
+      "A money market fund",
+      "An equity fund",
+      "A government bond fund",
+      "A debt fund"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the amount paid to an insurer for insurance cover called?",
+    "o": [
+      "Premium",
+      "Claim",
+      "Co-payment",
+      "Deductible"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the total amount built up in a retirement account called?",
+    "o": [
+      "Corpus",
+      "Monthly pension",
+      "Contribution",
+      "Annual premium"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Under annual compounding , what earns interest in the second year if no money is withdrawn?",
+    "o": [
+      "The original principal alone",
+      "Half the original principal",
+      "The first year’s interest alone",
+      "The principal and first year’s interest"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What does EMI stand for in a loan agreement?",
+    "o": [
+      "Equal maturity investment",
+      "Effective monthly income",
+      "Equated monthly instalment",
+      "Estimated monthly interest"
+    ],
+    "a": 2
+  },
+  {
+    "q": "A bank quotes 12 payments of ₹5,300 with no fee. A finance company quotes 12 payments of ₹5,200 plus a ₹2,000 fee for the same loan. Which offer costs less?",
+    "o": [
+      "The finance company by ₹800",
+      "The bank by ₹800",
+      "The finance company by ₹1,200",
+      "The bank by ₹1,200"
+    ],
+    "a": 1
+  },
+  {
+    "q": "A company needs funds for 90 days to pay wages while it waits for customers to pay. Which market fits this need?",
+    "o": [
+      "The long-term bond market",
+      "The equity market",
+      "The foreign exchange market",
+      "The money market"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Ravi pays ₹9,850 for a Treasury bill and receives ₹10,000 at maturity. What is his gain before charges?",
+    "o": [
+      "₹1,500",
+      "₹250",
+      "₹150",
+      "₹100"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Asha buys existing shares from Ravi on a stock exchange. Who receives the sale proceeds before charges?",
+    "o": [
+      "The securities regulator",
+      "The company that issued the shares",
+      "Ravi",
+      "The company’s other shareholders"
+    ],
+    "a": 2
+  },
+  {
+    "q": "A bank sells Meera a fire insurance policy for her bakery. Which regulator oversees this policy?",
+    "o": [
+      "RBI",
+      "SEBI",
+      "PFRDA",
+      "IRDAI"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A bank credits a new loan to a customer’s deposit account. How does the bank record the two amounts?",
+    "o": [
+      "Loan as an asset, deposit as a liability",
+      "Both as assets",
+      "Loan as a liability, deposit as an asset",
+      "Both as liabilities"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Asha’s savings grow from ₹10,000 to ₹10,500. A laptop now costs ₹10,800. How much more does she need?",
+    "o": [
+      "₹300",
+      "₹1,300",
+      "₹800",
+      "₹500"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A floating loan rate equals the benchmark plus 2 percentage points. The benchmark rises to 6.5%. What is the new loan rate at reset?",
+    "o": [
+      "6.5%",
+      "7.5%",
+      "8.5%",
+      "4.5%"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Asha needs ₹12,000 for fees in one year. She already has the full amount. Which option earns interest on the entire sum from today?",
+    "o": [
+      "An RD of ₹1,000 a month",
+      "A current account paying no interest",
+      "A one-year FD of ₹12,000 today",
+      "A six-month FD starting in six months"
+    ],
+    "a": 2
+  },
+  {
+    "q": "A bank has ₹120 crore in current accounts and ₹280 crore in savings. Total deposits are ₹1,000 crore. What is the CASA ratio?",
+    "o": [
+      "12%",
+      "60%",
+      "28%",
+      "40%"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A bank has ₹400 crore in CASA and ₹1,000 crore in total deposits. Customers shift ₹100 crore from term deposits to savings. What is the new CASA ratio?",
+    "o": [
+      "40%",
+      "50%",
+      "60%",
+      "30%"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Asha completes KYC and applies for a loan. Which detail best helps the bank assess her ability to repay?",
+    "o": [
+      "Her income and existing debts",
+      "Her identity document number",
+      "Her preferred branch",
+      "Her registered mobile number"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Meera pledges gold to a bank when borrowing money. How does the bank classify the loan based on this pledge?",
+    "o": [
+      "Interest-free loan",
+      "Unsecured loan",
+      "Secured loan",
+      "Fixed-rate loan"
+    ],
+    "a": 2
+  },
+  {
+    "q": "A regular bank term loan instalment is still unpaid 100 days after its due date. Which classification normally applies?",
+    "o": [
+      "Non-performing asset",
+      "Loan awaiting disbursement",
+      "Fully settled loan",
+      "Standard loan in good standing"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A bank has ₹500 crore in total loans, including ₹15 crore in gross NPAs. What is its gross NPA ratio?",
+    "o": [
+      "5%",
+      "3%",
+      "0.3%",
+      "15%"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Asha starts with ₹8,000, deposits ₹5,000 and pays ₹2,400 in fees. What is her closing balance?",
+    "o": [
+      "₹15,400",
+      "₹13,000",
+      "₹5,600",
+      "₹10,600"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A teller expects ₹73,000 at closing but counts ₹72,500. What does the cash check show?",
+    "o": [
+      "A shortage of ₹1,500",
+      "A shortage of ₹500",
+      "A surplus of ₹500",
+      "A surplus of ₹1,500"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Ravi pays the ₹500 minimum on a ₹10,000 credit card bill. How much of the bill remains unpaid before new charges?",
+    "o": [
+      "₹10,000",
+      "₹500",
+      "₹10,500",
+      "₹9,500"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A fund has net assets of ₹50,000 and 2,000 units. What is its NAV per unit?",
+    "o": [
+      "₹40",
+      "₹50",
+      "₹25",
+      "₹20"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Asha invests ₹1,000 at an NAV of ₹25 and another ₹1,000 at an NAV of ₹20. How many units in total does she buy?",
+    "o": [
+      "90 units",
+      "40 units",
+      "100 units",
+      "50 units"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A policy covers a ₹50,000 hospital bill with a 10% co-payment and no other deductions. How much does the insurer pay?",
+    "o": [
+      "₹40,000",
+      "₹5,000",
+      "₹45,000",
+      "₹50,000"
+    ],
+    "a": 2
+  },
+  {
+    "q": "A retiree gives an insurer a lump sum in exchange for regular payments. Which product has she bought?",
+    "o": [
+      "A term life policy",
+      "An equity fund",
+      "An annuity",
+      "A recurring deposit"
+    ],
+    "a": 2
+  },
+  {
+    "q": "A student deposits ₹10,000 at 8% simple interest per year. What is the total amount after two years?",
+    "o": [
+      "₹1,600",
+      "₹11,600",
+      "₹10,800",
+      "₹11,664"
+    ],
+    "a": 1
+  },
+  {
+    "q": "A deposit of ₹10,000 earns 8% a year, compounded annually. How much extra interest does compounding earn over simple interest in two years?",
+    "o": [
+      "₹80",
+      "₹8",
+      "₹800",
+      "₹64"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A borrower pays an EMI of ₹8,885. The interest for that month is ₹1,000. How much of the EMI reduces the principal?",
+    "o": [
+      "₹9,885",
+      "₹8,885",
+      "₹7,885",
+      "₹1,000"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which machine lets customers withdraw cash using a card and PIN without visiting a teller?",
+    "o": [
+      "A statement kiosk",
+      "An ATM",
+      "A cheque scanner",
+      "A passbook printer"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which activity is possible with view-only access to a bank account?",
+    "o": [
+      "Checking the balance",
+      "Sending money to a friend",
+      "Paying a college fee",
+      "Transferring money to savings"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is a Digital Banking Unit (DBU)?",
+    "o": [
+      "An app installed on a phone",
+      "A bank’s customer service number",
+      "A type of online savings account",
+      "A banking outlet with digital equipment"
+    ],
+    "a": 3
+  },
+  {
+    "q": "At a DBU, a customer follows the kiosk instructions independently. Which service mode is this?",
+    "o": [
+      "Telephone banking",
+      "Self-service",
+      "Assisted service",
+      "Counter service"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which collection of digital services and standards includes Aadhaar, UPI and DigiLocker?",
+    "o": [
+      "Core banking",
+      "Account aggregation",
+      "Digital lending",
+      "India Stack"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Which authority issues Aadhaar numbers in India?",
+    "o": [
+      "UIDAI",
+      "RBI",
+      "NPCI",
+      "SEBI"
+    ],
+    "a": 0
+  },
+  {
+    "q": "How many digits are in an Aadhaar number?",
+    "o": [
+      "12",
+      "8",
+      "10",
+      "16"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Who developed the Unified Payments Interface (UPI)?",
+    "o": [
+      "UIDAI",
+      "IRDAI",
+      "PFRDA",
+      "NPCI"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the person who receives a payment called?",
+    "o": [
+      "The payer",
+      "The guarantor",
+      "The payee",
+      "The issuer"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Where can students retrieve digital marksheets from participating school boards?",
+    "o": [
+      "eSign",
+      "IMPS",
+      "UPI",
+      "DigiLocker"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the main purpose of eSign?",
+    "o": [
+      "To check a loan balance",
+      "To transfer money between banks",
+      "To sign an electronic document",
+      "To issue an Aadhaar number"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is a neo-bank in the partner-led model?",
+    "o": [
+      "A branch that handles only cash",
+      "A company that insures bank deposits",
+      "An exchange for trading shares",
+      "A digital service working with a licensed bank"
+    ],
+    "a": 3
+  },
+  {
+    "q": "In a typical bank partnership, what is the FinTech’s role?",
+    "o": [
+      "Issuing banking licences",
+      "Holding customer deposits",
+      "Designing the app’s screens",
+      "Setting the RBI’s policy rate"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which neo-bank model focuses on personal spending such as food, travel and rent?",
+    "o": [
+      "Invoice financing",
+      "SME banking",
+      "Consumer banking",
+      "Credit-led banking"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the process of matching bank receipts to invoices called?",
+    "o": [
+      "Compounding",
+      "Disbursement",
+      "Authentication",
+      "Reconciliation"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What does BaaS stand for in a bank and FinTech partnership?",
+    "o": [
+      "Banking as a Service",
+      "Banking as a System",
+      "Balance as a Service",
+      "Borrowing as a System"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is it called when a bank appoints another company to perform an agreed task?",
+    "o": [
+      "Outsourcing",
+      "Underwriting",
+      "Reconciliation",
+      "Aggregation"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which document summarises a loan’s cost, repayment schedule and key terms?",
+    "o": [
+      "Payment confirmation",
+      "Key Facts Statement",
+      "Account statement",
+      "Deposit receipt"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which measure expresses the annual cost of credit , including applicable fees, as a percentage?",
+    "o": [
+      "EMI",
+      "NAV",
+      "APR",
+      "CASA ratio"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the process of reporting and resolving customer complaints called?",
+    "o": [
+      "Account opening",
+      "Grievance redressal",
+      "Credit appraisal",
+      "Payment settlement"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What does open banking let a customer do?",
+    "o": [
+      "Publish bank records for public use",
+      "Change a bank’s interest rates",
+      "Allow a provider to access selected records",
+      "Merge different banks into one bank"
+    ],
+    "a": 2
+  },
+  {
+    "q": "In an API exchange, what is the message sent back after a request called?",
+    "o": [
+      "A permission",
+      "A reference number",
+      "A credential",
+      "A response"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the main role of an Account Aggregator (AA)?",
+    "o": [
+      "Transfer money to merchants",
+      "Manage consent and route financial records",
+      "Approve loans for the customer",
+      "Hold the customer’s deposits"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which field in a consent request tells you how often records may be retrieved?",
+    "o": [
+      "Data life",
+      "Frequency",
+      "Data range",
+      "Recipient"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the term for withdrawing consent that was given earlier?",
+    "o": [
+      "Revocation",
+      "Authentication",
+      "Validation",
+      "Registration"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Asha opens her bank’s website in her phone’s browser. Which banking channel is she using?",
+    "o": [
+      "Telephone banking",
+      "ATM banking",
+      "The bank’s installed mobile app",
+      "Internet banking"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Ravi has ₹8,500. He downloads a free statement and then pays ₹2,000 in fees. What is his new balance?",
+    "o": [
+      "₹6,500",
+      "₹8,500",
+      "₹10,500",
+      "₹4,500"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A customer needs help at a DBU kiosk. Which action keeps the customer’s OTP private?",
+    "o": [
+      "Write the OTP on the service form",
+      "Forward the OTP to the help desk",
+      "Ask for guidance and enter the OTP personally",
+      "Read out the OTP to the assistant"
+    ],
+    "a": 2
+  },
+  {
+    "q": "An organisation needs only a match or no- match result for Aadhaar details. Which method fits this need?",
+    "o": [
+      "Aadhaar e-KYC with address details",
+      "Yes or no authentication",
+      "A full account statement request",
+      "A digital signature on a loan form"
+    ],
+    "a": 1
+  },
+  {
+    "q": "A bill is for ₹60, but the UPI screen shows ₹600. What should the payer do before entering the PIN?",
+    "o": [
+      "Send another ₹60 without checking",
+      "Correct the amount and check the payee",
+      "Ask the shopkeeper to enter the PIN",
+      "Pay ₹600 and wait for a refund"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Asha has ₹800 and the bakery has ₹2,400. She pays the bakery ₹60. Which pair shows the new balances in that order?",
+    "o": [
+      "₹740 and ₹2,460",
+      "₹860 and ₹2,340",
+      "₹800 and ₹2,460",
+      "₹740 and ₹2,400"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A UPI payment shows pending. What should the buyer do first to avoid paying twice?",
+    "o": [
+      "Pay again from another account",
+      "Delete the payment history",
+      "Repeat the payment immediately",
+      "Check the status and save the reference"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A student uploads a photo of a marksheet to DigiLocker. How does it differ from a board-issued record?",
+    "o": [
+      "The board automatically certifies the photo",
+      "The photo may need a separate source check",
+      "The photo replaces the board’s original",
+      "Both come directly from the board"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Meera signs an agreement for ₹15,000. Someone changes the amount in a copy to ₹18,000. What can signature verification reveal?",
+    "o": [
+      "The copy differs from the signed file",
+      "Meera approved the new price",
+      "The new price is a fair price",
+      "The supplier received ₹18,000"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A bank and a FinTech share an app. Which source best identifies who holds the deposit?",
+    "o": [
+      "The account terms and statement",
+      "The logo on the sign-in screen",
+      "The name of the app publisher",
+      "The app store description"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A shop bills customers ₹12,000 and receives ₹8,500. What amount should the app show as still due?",
+    "o": [
+      "₹20,500",
+      "₹3,500",
+      "₹8,500",
+      "₹4,500"
+    ],
+    "a": 1
+  },
+  {
+    "q": "An app sets aside rent and bill money whenever a worker gets paid. Which neo- bank model best fits this feature?",
+    "o": [
+      "Merchant collections",
+      "Credit-led",
+      "Salary-focused",
+      "SME invoice management"
+    ],
+    "a": 2
+  },
+  {
+    "q": "A shopkeeper pays a supplier from bookkeeping software using a bank’s payment service. Which arrangement enables this feature?",
+    "o": [
+      "Account aggregation",
+      "Deposit insurance",
+      "Banking as a Service",
+      "Credit scoring"
+    ],
+    "a": 2
+  },
+  {
+    "q": "A FinTech collects applications for a bank. Who remains responsible for deciding whether to open the account?",
+    "o": [
+      "The software vendor",
+      "The bank",
+      "The app developer",
+      "The applicant"
+    ],
+    "a": 1
+  },
+  {
+    "q": "For the same loan, A charges ₹900 interest plus a ₹500 fee. B charges ₹1,050 interest plus a ₹150 fee. Which offer costs less, and by how much?",
+    "o": [
+      "B by ₹350",
+      "A by ₹200",
+      "B by ₹200",
+      "A by ₹150"
+    ],
+    "a": 2
+  },
+  {
+    "q": "An app lists a bus fare under food. The debit amount is correct. What should the customer do to fix the record?",
+    "o": [
+      "Ask the bus operator for a refund",
+      "Pay the fare again under travel",
+      "Report the fare as an unknown debit",
+      "Edit the category or contact app support"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A bank recognises an app but checks whether it may read a merchant’s payment status. Which API check is this?",
+    "o": [
+      "Data entry validation",
+      "Invoice reconciliation",
+      "Authorisation",
+      "Authentication"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Two customers each pay ₹1,200 for different orders. Which detail best helps the app match each payment to its order?",
+    "o": [
+      "The payment amount",
+      "The shop’s name",
+      "The currency used",
+      "The unique payment reference"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Bank A supplies Meera’s records to Bank B, which assesses her loan. What is Bank A’s role in this exchange?",
+    "o": [
+      "Loan applicant",
+      "Financial Information User",
+      "Account Aggregator",
+      "Financial Information Provider"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A lender has consent to read three months of transactions through an AA. Which action falls within that consent?",
+    "o": [
+      "Reviewing those records for the stated purpose",
+      "Viewing all the customer’s accounts",
+      "Changing the account holder’s details",
+      "Debiting the first EMI"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Consent covers January to March records, with access from 3 to 9 April. Which transaction can the lender retrieve on 5 April?",
+    "o": [
+      "A payment made on 1 April",
+      "A payment made on 3 April",
+      "A payment made on 5 April",
+      "A payment made on 20 March"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Asha shares monthly summaries for accounts A and B. She revokes consent for B alone. Which new summaries may still be fetched under the remaining consent?",
+    "o": [
+      "Account B only",
+      "Both accounts",
+      "Neither account",
+      "Account A only"
+    ],
+    "a": 3
+  },
+  {
+    "q": "A bakery collects ₹39,000 and pays ₹33,000 in expenses. Its EMI is ₹8,885. How much extra cash does it need to pay the EMI?",
+    "o": [
+      "₹2,885",
+      "₹6,000",
+      "₹8,885",
+      "₹14,885"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Asha receives a scholarship of ₹8,000 at Bank A and moves ₹3,000 to her own Bank B account. What is her total income from these entries?",
+    "o": [
+      "₹11,000",
+      "₹3,000",
+      "₹5,000",
+      "₹8,000"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Asha has ₹3,800 in one account and ₹1,200 in another. What is the least amount she must transfer to the first account to pay ₹4,500 from it?",
+    "o": [
+      "₹4,500",
+      "₹700",
+      "₹500",
+      "₹1,200"
+    ],
+    "a": 1
+  }
+]
