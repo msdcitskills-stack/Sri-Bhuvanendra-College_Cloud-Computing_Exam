@@ -12,6 +12,7 @@ const Database = require('better-sqlite3');
 const bank = require('../questions.json');
 const aiMlBank = require('../ai-ml-questions.json');
 const fintechBank = require('../ftc101-questions.json');
+const lscmBank = require('../lscm-questions.json');
 
 function createSqliteCompatibleClient(databasePath) {
   const database = new Database(databasePath);
@@ -91,6 +92,18 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
   assert.equal((await post(handler, 'start', {
     name: 'Duplicate', roll: 't 101', stream: 'BCA', subject: 'FTC-101'
   })).status, 409);
+  const lscmStarted = await post(handler, 'start', {
+    name: 'Student', roll: 'T101', stream: 'BCA', subject: 'LSCM-101'
+  });
+  assert.equal(lscmStarted.status, 200);
+  const lscmExam = await lscmStarted.json();
+  assert.equal(lscmExam.subject, 'LSCM-101');
+  assert.equal(lscmExam.questions.length, 50);
+  assert.ok(lscmExam.questions.every(question => lscmBank.some(item => item.q === question.q)));
+  assert.equal(new Set(lscmExam.questions.map(question => question.q)).size, 50);
+  assert.equal((await post(handler, 'start', {
+    name: 'Duplicate', roll: 't 101', stream: 'BCA', subject: 'LSCM-101'
+  })).status, 409);
 
   const blocked = await post(handler, 'submit', { token: exam.token, ans: { 0: 1 } });
   assert.equal(blocked.status, 400);
@@ -116,6 +129,13 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
   assert.deepEqual(await (await post(handler, 'submit', {
     token: fintechExam.token, ans: fintechAnswers
   })).json(), { done: true });
+  const lscmAnswers = Object.fromEntries(lscmExam.questions.map((question, index) => {
+    const original = lscmBank.find(item => item.q === question.q);
+    return [index, question.o.indexOf(original.o[original.a])];
+  }));
+  assert.deepEqual(await (await post(handler, 'submit', {
+    token: lscmExam.token, ans: lscmAnswers
+  })).json(), { done: true });
 
   const raw = new Database(path.join(directory, 'turso-test.sqlite'), { readonly: true });
   const tokenHash = raw.prepare('SELECT token_hash FROM exam_sessions').get().token_hash;
@@ -129,10 +149,11 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
     headers: { Authorization: `Bearer ${key}` }
   }));
   const rows = await rowsResponse.json();
-  assert.equal(rows.length, 3);
+  assert.equal(rows.length, 4);
   assert.equal(rows.find(row => row.subject === 'CLC-101').answered, 50);
   assert.equal(rows.find(row => row.subject === 'AML-101').score, 50);
   assert.equal(rows.find(row => row.subject === 'FTC-101').score, 50);
+  assert.equal(rows.find(row => row.subject === 'LSCM-101').score, 50);
 
   const edited = await post(handler, 'admin/update', {
     key, roll: 'T101', subject: 'CLC-101', name: 'Edited Student', newRoll: 'T102', stream: 'Cloud'
@@ -144,7 +165,9 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
   assert.equal(workbook.status, 200);
   const allWorkbookXml = Buffer.from(await workbook.arrayBuffer()).toString('utf8');
   assert.equal(allWorkbookXml.slice(0, 2), 'PK');
-  for (const subject of ['Cloud Computing', 'AI/ML', 'AI Integrated Fintech']) {
+  for (const subject of [
+    'Cloud Computing', 'AI/ML', 'AI Integrated Fintech', 'Logistics and Supply Chain Management'
+  ]) {
     assert.ok(allWorkbookXml.includes(subject));
   }
   const cloudWorkbook = await handler(new Request(
@@ -168,6 +191,8 @@ test('Turso-backed API routes support exam, admin edits, and exports', async t =
   assert.equal(aiMlDeleted.status, 200);
   const fintechDeleted = await post(handler, 'admin/delete', { key, roll: 'T101', subject: 'FTC-101' });
   assert.equal(fintechDeleted.status, 200);
+  const lscmDeleted = await post(handler, 'admin/delete', { key, roll: 'T101', subject: 'LSCM-101' });
+  assert.equal(lscmDeleted.status, 200);
   const emptyRows = await handler(new Request('https://example.test/api/index?endpoint=rows', {
     headers: { Authorization: `Bearer ${key}` }
   }));

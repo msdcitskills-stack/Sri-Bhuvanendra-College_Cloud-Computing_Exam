@@ -13,6 +13,7 @@ const {createStore,rollKey}=require('../lib/sqlite-store.js');
 const questionBank=require('../questions.json');
 const aiMlQuestionBank=require('../ai-ml-questions.json');
 const fintechQuestionBank=require('../ftc101-questions.json');
+const lscmQuestionBank=require('../lscm-questions.json');
 const adminPassword='sqlite-test-admin';
 
 function temporaryDirectory(){
@@ -143,10 +144,18 @@ test('SQLite exam, submission gate, admin CRUD, and Excel export work end to end
  assert.equal(fintechExam.subject,'FTC-101');
  assert.equal(fintechExam.questions.length,50);
  assert.equal((await post(app.base,'start',{name:'Other',roll:'c 101',stream:'BCA',subject:'FTC-101'})).status,409);
+ const lscmStart=await post(app.base,'start',{name:'Student',roll:'C101',stream:'BCA',subject:'LSCM-101'});
+ assert.equal(lscmStart.status,200);
+ const lscmExam=await lscmStart.json();
+ assert.equal(lscmExam.subject,'LSCM-101');
+ assert.equal(lscmExam.questions.length,50);
+ assert.equal((await post(app.base,'start',{name:'Other',roll:'c 101',stream:'BCA',subject:'LSCM-101'})).status,409);
  assert.equal((await post(app.base,'start',{name:'Student',roll:'C102',stream:'BCA',subject:'UNKNOWN'})).status,400);
  assert.ok(aiMlExam.questions.every(question=>aiMlQuestionBank.some(item=>item.q===question.q)));
  assert.ok(fintechExam.questions.every(question=>fintechQuestionBank.some(item=>item.q===question.q)));
+ assert.ok(lscmExam.questions.every(question=>lscmQuestionBank.some(item=>item.q===question.q)));
  assert.equal(new Set(fintechExam.questions.map(question=>question.q)).size,50);
+ assert.equal(new Set(lscmExam.questions.map(question=>question.q)).size,50);
 
  const completeAnswers=Object.fromEntries(exam.questions.map((question,index)=>{
   const original=questionBank.find(item=>item.q===question.q);
@@ -160,6 +169,10 @@ test('SQLite exam, submission gate, admin CRUD, and Excel export work end to end
   const original=fintechQuestionBank.find(item=>item.q===question.q);
   return[index,question.o.indexOf(original.o[original.a])];
  }));
+ const lscmAnswers=Object.fromEntries(lscmExam.questions.map((question,index)=>{
+  const original=lscmQuestionBank.find(item=>item.q===question.q);
+  return[index,question.o.indexOf(original.o[original.a])];
+ }));
  const partial={...completeAnswers};
  delete partial[49];
  const blocked=await post(app.base,'submit',{token:exam.token,ans:partial});
@@ -168,6 +181,7 @@ test('SQLite exam, submission gate, admin CRUD, and Excel export work end to end
  assert.deepEqual(await (await post(app.base,'submit',{token:exam.token,ans:completeAnswers})).json(),{done:true});
  assert.deepEqual(await (await post(app.base,'submit',{token:aiMlExam.token,ans:aiMlAnswers})).json(),{done:true});
  assert.deepEqual(await (await post(app.base,'submit',{token:fintechExam.token,ans:fintechAnswers})).json(),{done:true});
+ assert.deepEqual(await (await post(app.base,'submit',{token:lscmExam.token,ans:lscmAnswers})).json(),{done:true});
  assert.equal((await (await post(app.base,'resume',{token:exam.token})).json()).done,true);
 
  const login=await post(app.base,'admin',{password:adminPassword});
@@ -177,13 +191,16 @@ test('SQLite exam, submission gate, admin CRUD, and Excel export work end to end
  const cloudRow=rows.find(row=>row.subject==='CLC-101');
  const aiMlRow=rows.find(row=>row.subject==='AML-101');
  const fintechRow=rows.find(row=>row.subject==='FTC-101');
- assert.equal(rows.length,3);
+ const lscmRow=rows.find(row=>row.subject==='LSCM-101');
+ assert.equal(rows.length,4);
  assert.equal(cloudRow.answered,50);
  assert.equal(cloudRow.score,50);
  assert.equal(aiMlRow.answered,50);
  assert.equal(aiMlRow.score,50);
  assert.equal(fintechRow.answered,50);
  assert.equal(fintechRow.score,50);
+ assert.equal(lscmRow.answered,50);
+ assert.equal(lscmRow.score,50);
 
  const edit=await post(app.base,'admin/update',{
   key,roll:'C101',subject:'CLC-101',name:'Updated Student',newRoll:'C102',stream:'Cloud'
@@ -196,7 +213,9 @@ test('SQLite exam, submission gate, admin CRUD, and Excel export work end to end
  assert.equal(workbook.status,200);
  const allWorkbookXml=Buffer.from(await workbook.arrayBuffer()).toString('utf8');
  assert.equal(allWorkbookXml.slice(0,2),'PK');
- for(const subject of ['Cloud Computing','AI/ML','AI Integrated Fintech'])assert.ok(allWorkbookXml.includes(subject));
+ for(const subject of ['Cloud Computing','AI/ML','AI Integrated Fintech','Logistics and Supply Chain Management']){
+  assert.ok(allWorkbookXml.includes(subject));
+ }
  const cloudWorkbook=await fetch(`${app.base}/api/export?subject=CLC-101`,{headers:{Authorization:`Bearer ${key}`}});
  assert.equal(cloudWorkbook.status,200);
  assert.equal(cloudWorkbook.headers.get('content-disposition'),'attachment; filename="clc-101-exam-results.xlsx"');
@@ -211,6 +230,8 @@ test('SQLite exam, submission gate, admin CRUD, and Excel export work end to end
  assert.equal(aiMlDeletion.status,200);
  const fintechDeletion=await post(app.base,'admin/delete',{key,roll:'C101',subject:'FTC-101'});
  assert.equal(fintechDeletion.status,200);
+ const lscmDeletion=await post(app.base,'admin/delete',{key,roll:'C101',subject:'LSCM-101'});
+ assert.equal(lscmDeletion.status,200);
  assert.deepEqual(await (await fetch(`${app.base}/api/rows`,{headers:{Authorization:`Bearer ${key}`} })).json(),[]);
 });
 

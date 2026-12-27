@@ -3,7 +3,8 @@ let token=localStorage.getItem('exam'),ans={},questions=[],currentQuestion=0,end
 const SUBJECTS={
  'CLC-101':{label:'Cloud Computing',title:'Foundations of Cloud Computing'},
  'AML-101':{label:'AI/ML',title:'Foundations of AI, Python and Data Handling'},
- 'FTC-101':{label:'AI Integrated Fintech',title:'AI Integrated Fintech'}
+ 'FTC-101':{label:'AI Integrated Fintech',title:'AI Integrated Fintech'},
+ 'LSCM-101':{label:'Logistics and Supply Chain Management',title:'Logistics and Supply Chain Management'}
 };
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 async function readJsonResponse(r){

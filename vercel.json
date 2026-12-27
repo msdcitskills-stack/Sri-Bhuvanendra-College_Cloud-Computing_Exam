@@ -5,7 +5,7 @@
   "installCommand": "npm ci --omit=dev",
   "functions": {
     "api/index.mjs": {
-      "includeFiles": "{questions.json,ai-ml-questions.json,ftc101-questions.json}"
+      "includeFiles": "{questions.json,ai-ml-questions.json,ftc101-questions.json,lscm-questions.json}"
     }
   },
   "rewrites": [

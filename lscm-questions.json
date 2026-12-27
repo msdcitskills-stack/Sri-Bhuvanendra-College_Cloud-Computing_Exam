@@ -1,0 +1,1002 @@
+[
+  {
+    "q": "What is a supply chain?",
+    "o": [
+      "A network of organizations involved in producing and delivering products",
+      "A network of banks",
+      "A marketing strategy",
+      "A production machine"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which of the following is the starting point of a basic supply chain?",
+    "o": [
+      "Retailer",
+      "Customer",
+      "Raw material supplier",
+      "Distributor"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which member of the supply chain transforms raw materials into finished products?",
+    "o": [
+      "Retailer",
+      "Manufacturer",
+      "Customer",
+      "Distributor"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the primary role of a distributor?",
+    "o": [
+      "Manufacturing products",
+      "Purchasing products in bulk and supplying retailers",
+      "Extracting raw materials",
+      "Using finished products"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Who sells finished products directly to the final customer?",
+    "o": [
+      "Supplier",
+      "Manufacturer",
+      "Retailer",
+      "Transporter"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which member is considered the most important in a supply chain because the entire chain exists to satisfy their needs?",
+    "o": [
+      "Supplier",
+      "Manufacturer",
+      "Distributor",
+      "Customer"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Which of the following represents the correct sequence of a basic supply chain?",
+    "o": [
+      "Customer → Retailer → Manufacturer → Supplier",
+      "Supplier → Manufacturer → Distributor → Retailer → Customer",
+      "Manufacturer → Customer → Supplier → Retailer",
+      "Retailer → Supplier → Customer → Manufacturer"
+    ],
+    "a": 1
+  },
+  {
+    "q": "How many major flows are identified in a supply chain?",
+    "o": [
+      "Two",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which of the following is an example of information flow?",
+    "o": [
+      "Movement of raw materials",
+      "Customer orders and demand forecasts",
+      "Movement of finished goods",
+      "Customer payments"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Information flow in a supply chain generally moves in which direction?",
+    "o": [
+      "Forward only",
+      "Backward only",
+      "Both directions",
+      "No direction"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Product flow generally moves from:",
+    "o": [
+      "Customer to supplier",
+      "Supplier to customer",
+      "Retailer to manufacturer only",
+      "Distributor to supplier"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Financial flow generally moves from:",
+    "o": [
+      "Supplier to customer",
+      "Manufacturer to supplier",
+      "Customer to supplier",
+      "Retailer to customer"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which of the following is an example of financial flow?",
+    "o": [
+      "Demand forecasting",
+      "Shipment tracking",
+      "Customer payment",
+      "Product delivery"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the primary objective of supply chain management?",
+    "o": [
+      "To maximize supply chain surplus",
+      "To increase inventory only",
+      "To reduce customer satisfaction",
+      "To eliminate transportation"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Supply chain surplus is calculated as:",
+    "o": [
+      "Supply Chain Cost − Customer Value",
+      "Customer Value − Supply Chain Cost",
+      "Inventory Cost + Transportation Cost",
+      "Selling Price + Production Cost"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which of the following is NOT a major supply chain driver?",
+    "o": [
+      "Facilities",
+      "Inventory",
+      "Transportation",
+      "Entertainment"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What does the facilities driver refer to?",
+    "o": [
+      "Buildings and locations where inventory is stored, assembled or produced",
+      "Customer payments",
+      "Product advertising",
+      "Employee salaries only"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which supply chain driver deals with the stock of raw materials, work-in-process and finished goods?",
+    "o": [
+      "Pricing",
+      "Inventory",
+      "Information",
+      "Sourcing"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which driver is responsible for moving products between different locations?",
+    "o": [
+      "Facilities",
+      "Inventory",
+      "Transportation",
+      "Pricing"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which supply chain driver supports decision-making through accurate data and communication?",
+    "o": [
+      "Information",
+      "Inventory",
+      "Facilities",
+      "Pricing"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Sourcing refers to:",
+    "o": [
+      "Selling products to customers",
+      "Selecting suppliers and obtaining goods and services",
+      "Advertising products",
+      "Storing finished goods"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Pricing decisions in a supply chain influence:",
+    "o": [
+      "Customer demand and supply chain profitability",
+      "Only employee attendance",
+      "Only warehouse construction",
+      "Only product packaging"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which decision phase involves determining the long-term structure of the supply chain?",
+    "o": [
+      "Operational phase",
+      "Planning phase",
+      "Strategic design phase",
+      "Delivery phase"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Strategic supply chain decisions generally have a time horizon of:",
+    "o": [
+      "One day",
+      "One week",
+      "3–5 years",
+      "One month"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which of the following is an example of a strategic decision?",
+    "o": [
+      "Selecting the truck for today's delivery",
+      "Deciding the location of a new factory",
+      "Preparing an individual customer invoice",
+      "Picking products from a shelf"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Supply chain planning generally covers which time horizon?",
+    "o": [
+      "Daily",
+      "Weekly",
+      "3–12 months",
+      "10–15 years"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which of the following is an example of a supply chain planning decision?",
+    "o": [
+      "Deciding how much inventory to maintain",
+      "Picking an individual customer order",
+      "Printing a delivery receipt",
+      "Loading a truck"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Operational decisions in a supply chain are mainly concerned with:",
+    "o": [
+      "Long-term factory construction",
+      "Individual customer orders",
+      "Five-year business strategy",
+      "Selecting international suppliers for the next decade"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which of the following is an operational activity?",
+    "o": [
+      "Selecting a factory location",
+      "Deciding the long-term network structure",
+      "Picking and packing a customer order",
+      "Designing a distribution network"
+    ],
+    "a": 2
+  },
+  {
+    "q": "The cycle view of a supply chain divides processes based on:",
+    "o": [
+      "Product prices",
+      "Adjacent stages of the supply chain",
+      "Employee performance",
+      "Market competition"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which cycle occurs between the customer and retailer?",
+    "o": [
+      "Procurement cycle",
+      "Manufacturing cycle",
+      "Customer order cycle",
+      "Replenishment cycle"
+    ],
+    "a": 2
+  },
+  {
+    "q": "The push-pull view classifies supply chain processes based on:",
+    "o": [
+      "Product weight",
+      "When the processes are performed relative to customer orders",
+      "Transportation cost",
+      "Number of employees"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Push processes are performed:",
+    "o": [
+      "After receiving a customer order",
+      "Before the customer places an order",
+      "Only during product delivery",
+      "Only after payment"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Pull processes are performed:",
+    "o": [
+      "Before customer demand is known",
+      "Based only on historical sales",
+      "After receiving a customer order",
+      "Before manufacturing begins in every case"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which of the following is an example of a push process?",
+    "o": [
+      "Customized furniture",
+      "Pizza prepared after ordering",
+      "Manufacturing biscuits based on demand forecasts",
+      "Customized T-shirts"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which of the following is an example of a pull process?",
+    "o": [
+      "Producing toothpaste in advance",
+      "Manufacturing televisions based on forecasts",
+      "Producing customized furniture after receiving an order",
+      "Producing biscuits for expected demand"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is a push-pull supply chain?",
+    "o": [
+      "A supply chain using only transportation",
+      "A combination of push and pull processes",
+      "A supply chain without inventory",
+      "A supply chain without customers"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Supply chain network design involves deciding:",
+    "o": [
+      "Employee salaries",
+      "Factory and warehouse locations and transportation links",
+      "Product advertisements only",
+      "Customer payment methods only"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Supply chain configuration refers to:",
+    "o": [
+      "Physical arrangement and structure of the supply chain",
+      "Product quality inspection only",
+      "Customer feedback",
+      "Financial accounting"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which of the following is an important factor affecting supply chain network design?",
+    "o": [
+      "Customer demand",
+      "Infrastructure",
+      "Transportation cost",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the purpose of capacity planning in network design?",
+    "o": [
+      "To determine the production capacity required at each facility",
+      "To select product colours",
+      "To calculate customer discounts",
+      "To prepare advertisements"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A well-designed supply chain network helps to achieve:",
+    "o": [
+      "Higher transportation costs only",
+      "Slower delivery",
+      "Lower operating costs and better customer service",
+      "Increased product damage"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is a value chain?",
+    "o": [
+      "A sequence of activities that adds value to a product or service",
+      "A chain of retail shops only",
+      "A financial transaction system",
+      "A transportation network only"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which of the following is a primary activity in a value chain?",
+    "o": [
+      "Human resource management",
+      "Procurement",
+      "Marketing and sales",
+      "Finance and accounting"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which of the following is generally considered a support activity in a value chain?",
+    "o": [
+      "Inbound logistics",
+      "Operations",
+      "Human resource management",
+      "Outbound logistics"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the bullwhip effect?",
+    "o": [
+      "A decrease in product quality",
+      "Increasing fluctuations in orders as we move upstream in a supply chain",
+      "A reduction in transportation time",
+      "A method of warehouse management"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which of the following is a cause of the bullwhip effect?",
+    "o": [
+      "Demand forecast updating",
+      "Order batching",
+      "Price fluctuations",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Order batching contributes to the bullwhip effect because:",
+    "o": [
+      "Companies place large orders instead of frequent small orders",
+      "Customers stop purchasing products",
+      "Products are delivered immediately",
+      "Inventory is completely eliminated"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is shortage gaming?",
+    "o": [
+      "Ordering less than required during normal conditions",
+      "Placing larger orders than actually required during shortages",
+      "Reducing product prices",
+      "Increasing warehouse capacity"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which of the following is a consequence of the bullwhip effect?",
+    "o": [
+      "Higher inventory costs",
+      "Poor customer service",
+      "Excess inventory and stockouts",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Logistics is primarily concerned with:",
+    "o": [
+      "Planning, implementing and controlling the movement and storage of goods",
+      "Only manufacturing products",
+      "Only advertising products",
+      "Only financial accounting"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which of the following is the main objective of logistics?",
+    "o": [
+      "Delivering the required product to the right customer at the right time and acceptable cost",
+      "Increasing inventory without considering demand",
+      "Eliminating customer service",
+      "Increasing transportation distance"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Logistics creates time utility by:",
+    "o": [
+      "Making products available when customers need them",
+      "Increasing product prices",
+      "Reducing product quality",
+      "Increasing production time"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Place utility refers to:",
+    "o": [
+      "Making products available at the location where customers need them",
+      "Reducing employee working hours",
+      "Increasing product prices",
+      "Storing products indefinitely"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Inbound logistics refers to:",
+    "o": [
+      "Movement of finished products to customers",
+      "Movement of materials from suppliers to an organization",
+      "Movement of returned products",
+      "Movement of products within retail stores only"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Internal logistics involves:",
+    "o": [
+      "Movement and storage within plants and distribution facilities",
+      "Movement of products from customers to suppliers only",
+      "International transportation only",
+      "Product advertising"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Outbound logistics refers to:",
+    "o": [
+      "Movement of raw materials to factories",
+      "Movement of finished goods from an organization to customers or intermediaries",
+      "Movement of returned goods only",
+      "Movement of goods within a warehouse only"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Reverse logistics deals with:",
+    "o": [
+      "Delivery of new products to customers",
+      "Returns, repairs, recycling and rejected goods",
+      "Production scheduling",
+      "Product promotion"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which of the following is NOT an objective of logistics?",
+    "o": [
+      "Availability",
+      "Responsiveness",
+      "Reliability",
+      "Increasing product damage"
+    ],
+    "a": 3
+  },
+  {
+    "q": "How many primary logistics activities are discussed in Unit 2?",
+    "o": [
+      "Two",
+      "Three",
+      "Four",
+      "Six"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which of the following is a primary logistics activity?",
+    "o": [
+      "Transportation",
+      "Warehousing",
+      "Inventory",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Transportation is responsible for:",
+    "o": [
+      "Moving goods from origin to destination",
+      "Storing products permanently",
+      "Manufacturing raw materials",
+      "Advertising products"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which mode of transportation is generally the fastest?",
+    "o": [
+      "Road",
+      "Rail",
+      "Air",
+      "Water"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which mode is suitable for transporting large quantities of heavy and bulk goods over long distances?",
+    "o": [
+      "Air",
+      "Rail",
+      "Road",
+      "Pipeline"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which mode of transportation is most suitable for petroleum and natural gas?",
+    "o": [
+      "Road",
+      "Air",
+      "Pipeline",
+      "Water"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Which transportation mode is generally economical for very large international shipments?",
+    "o": [
+      "Air",
+      "Water",
+      "Road",
+      "Pipeline"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Multimodal transportation means:",
+    "o": [
+      "Using only road transportation",
+      "Combining two or more transportation modes",
+      "Using only air transportation",
+      "Avoiding transportation services"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which factor should be considered when selecting a transportation mode?",
+    "o": [
+      "Cost",
+      "Speed",
+      "Reliability",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "q": "What is the main function of a warehouse?",
+    "o": [
+      "Receiving, storing, handling and dispatching goods",
+      "Manufacturing all products",
+      "Advertising products",
+      "Collecting customer feedback only"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which is the first activity in the basic warehouse process?",
+    "o": [
+      "Picking",
+      "Packing",
+      "Receiving",
+      "Dispatching"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Put-away refers to:",
+    "o": [
+      "Moving received goods to their assigned storage locations",
+      "Delivering products to customers",
+      "Returning damaged goods to suppliers",
+      "Preparing invoices"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Order picking involves:",
+    "o": [
+      "Collecting products from storage according to customer orders",
+      "Manufacturing finished products",
+      "Selecting transportation companies",
+      "Paying suppliers"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which picking method involves collecting items for several orders together?",
+    "o": [
+      "Single-order picking",
+      "Batch picking",
+      "Zone picking",
+      "Manual picking"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is the purpose of packing in a warehouse?",
+    "o": [
+      "To protect goods from damage during transportation",
+      "To increase product weight",
+      "To reduce product quality",
+      "To increase delivery delays"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Consolidation means:",
+    "o": [
+      "Dividing one shipment into many small shipments",
+      "Combining several smaller shipments into one larger shipment",
+      "Eliminating warehouse operations",
+      "Returning products to suppliers"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What is inventory?",
+    "o": [
+      "Stock held to meet expected or uncertain demand",
+      "A transportation document",
+      "A customer complaint",
+      "A payment system"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which inventory type consists of inputs waiting to enter production?",
+    "o": [
+      "Finished-goods inventory",
+      "Work-in-process inventory",
+      "Raw-material inventory",
+      "Pipeline inventory"
+    ],
+    "a": 2
+  },
+  {
+    "q": "Work-in-process inventory refers to:",
+    "o": [
+      "Raw materials stored by suppliers",
+      "Partly completed products within production",
+      "Finished products waiting for customers",
+      "Goods currently being transported"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Which inventory type consists of completed products waiting for sale or delivery?",
+    "o": [
+      "Raw-material inventory",
+      "Work-in-process inventory",
+      "Finished-goods inventory",
+      "MRO inventory"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What is the main purpose of safety stock?",
+    "o": [
+      "To protect against uncertainty in demand or replenishment time",
+      "To increase product damage",
+      "To eliminate customer orders",
+      "To reduce product quality"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which of the following is an inventory holding cost?",
+    "o": [
+      "Insurance",
+      "Storage",
+      "Obsolescence",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Stockout cost occurs when:",
+    "o": [
+      "There is excess inventory",
+      "Required products are unavailable when demanded",
+      "Products are stored safely",
+      "Transportation is completed early"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Order processing begins when:",
+    "o": [
+      "A customer places an order",
+      "Products reach the retailer",
+      "A truck leaves the warehouse",
+      "Products are manufactured"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which of the following is the correct order-to-delivery sequence?",
+    "o": [
+      "Delivery → Order → Picking → Packing",
+      "Order capture → Validation → Availability check → Picking → Packing → Shipment → Delivery",
+      "Packing → Order → Delivery → Validation",
+      "Shipment → Order capture → Picking → Delivery"
+    ],
+    "a": 1
+  },
+  {
+    "q": "What does OMS stand for?",
+    "o": [
+      "Order Management System",
+      "Operational Marketing System",
+      "Online Manufacturing Service",
+      "Order Manufacturing Strategy"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the primary function of a Warehouse Management System (WMS)?",
+    "o": [
+      "Managing warehouse operations",
+      "Managing customer advertisements",
+      "Managing employee salaries",
+      "Managing bank transactions"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the primary function of a Transportation Management System (TMS)?",
+    "o": [
+      "Managing transportation activities",
+      "Managing production machinery",
+      "Managing human resources",
+      "Managing product design"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What does ERP primarily manage?",
+    "o": [
+      "Business and financial information",
+      "Only warehouse picking",
+      "Only transportation routes",
+      "Only customer delivery"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A logistics cost trade-off occurs when:",
+    "o": [
+      "Reducing one logistics cost causes another cost to increase",
+      "All logistics costs become zero",
+      "Product demand becomes constant",
+      "Transportation is eliminated"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which of the following is a major logistics cost component?",
+    "o": [
+      "Transportation cost",
+      "Warehousing cost",
+      "Inventory cost",
+      "All of the above"
+    ],
+    "a": 3
+  },
+  {
+    "q": "Which statement about logistics cost is correct?",
+    "o": [
+      "The cheapest transportation option is always the best",
+      "Only transportation cost should be considered",
+      "Total logistics cost should be considered when making decisions",
+      "Inventory cost is not important"
+    ],
+    "a": 2
+  },
+  {
+    "q": "What are the 7 Rs of logistics?",
+    "o": [
+      "Right Product, Quantity, Condition, Place, Time, Customer and Cost",
+      "Right Price, Profit, Product, Promotion, Place, People and Process",
+      "Right Road, Rail, Air, Water, Pipeline, Warehouse and Customer",
+      "Right Supplier, Manufacturer, Retailer, Customer, Product, Price and Profit"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Right Condition in logistics means:",
+    "o": [
+      "Delivering products without unacceptable damage or deterioration",
+      "Delivering products at a higher price",
+      "Delivering products to any location",
+      "Delivering products without packaging"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is a perfect order?",
+    "o": [
+      "An order delivered without failure across critical logistics service dimensions",
+      "An order delivered late",
+      "An order with incorrect quantity",
+      "An order without an invoice"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What does 3PL stand for?",
+    "o": [
+      "Third-Party Logistics",
+      "Third Product Line",
+      "Three-Part Logistics",
+      "Third-Party Labour"
+    ],
+    "a": 0
+  },
+  {
+    "q": "A 3PL provider primarily:",
+    "o": [
+      "Performs logistics activities such as transportation and warehousing",
+      "Manufactures products",
+      "Sets government policies",
+      "Purchases products for personal use"
+    ],
+    "a": 0
+  },
+  {
+    "q": "What is the main role of a 4PL provider?",
+    "o": [
+      "Manufacturing finished goods",
+      "Integrating and coordinating multiple logistics service providers",
+      "Selling products directly to customers",
+      "Operating only one delivery vehicle"
+    ],
+    "a": 1
+  },
+  {
+    "q": "When was India's National Logistics Policy launched?",
+    "o": [
+      "15 August 2020",
+      "13 October 2021",
+      "17 September 2022",
+      "26 January 2023"
+    ],
+    "a": 2
+  },
+  {
+    "q": "PM GatiShakti National Master Plan was launched on:",
+    "o": [
+      "13 October 2021",
+      "17 September 2022",
+      "15 August 2020",
+      "1 January 2023"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Which organization publishes the Logistics Performance Index (LPI)?",
+    "o": [
+      "World Trade Organization",
+      "World Bank",
+      "United Nations",
+      "International Monetary Fund"
+    ],
+    "a": 1
+  }
+]
