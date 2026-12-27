@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "outputDirectory": "public",
+  "installCommand": "npm ci --omit=dev",
   "functions": {
     "api/index.mjs": {
       "includeFiles": "{questions.json,ai-ml-questions.json,ftc101-questions.json}"

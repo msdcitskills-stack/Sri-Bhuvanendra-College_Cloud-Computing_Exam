@@ -3,12 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": "26.x"
   },
   "dependencies": {
     "@tursodatabase/serverless": "^1.4.1",
-    "better-sqlite3": "^13.2.0",
     "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "better-sqlite3": "^13.2.0"
   },
   "scripts": {
     "start": "node server.js",

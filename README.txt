@@ -10,7 +10,7 @@ based on their PDFs in docs/.
 
 Run locally
 -----------
-1. Install Node.js 22 or newer.
+1. Install Node.js 26.x.
 2. Open a terminal in this folder and run: npm install
 3. Copy .env.example to .env and replace ADMIN_PASS with a private password.
 4. Run: npm start
@@ -38,8 +38,11 @@ file is not used by Vercel because serverless function files are temporary.
    - ADMIN_SECRET: a random secret of at least 32 characters
 3. Generate an ADMIN_SECRET locally with:
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-4. Deploy the project root to Vercel and redeploy after changing environment variables.
-   The API creates its table in Turso automatically. The frontend is served from public/.
+4. Deploy the repository root to Vercel with the Other framework preset and redeploy
+   after changing environment variables.
+   Vercel installs production dependencies only; the local SQLite driver is not needed
+   there. The API creates its table in Turso automatically. The frontend is served from
+   public/.
 
 To copy existing local exams to Turso, put the Turso credentials in your ignored .env file,
 stop the local server, then run: npm run migrate:turso. This import is safe to repeat; it
