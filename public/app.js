@@ -7,6 +7,19 @@ const SUBJECTS={
  'LSCM-101':{label:'Logistics and Supply Chain Management',title:'Logistics and Supply Chain Management'}
 };
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const heroShowcase=$('.hero-showcase');
+if(heroShowcase){
+ heroShowcase.addEventListener('pointermove',event=>{
+  if(event.pointerType!=='mouse')return;
+  const bounds=heroShowcase.getBoundingClientRect();
+  heroShowcase.style.setProperty('--pointer-x',`${event.clientX-bounds.left}px`);
+  heroShowcase.style.setProperty('--pointer-y',`${event.clientY-bounds.top}px`);
+ });
+ heroShowcase.addEventListener('pointerleave',()=>{
+  heroShowcase.style.removeProperty('--pointer-x');
+  heroShowcase.style.removeProperty('--pointer-y');
+ });
+}
 async function readJsonResponse(r){
  let d;try{d=JSON.parse(await r.text())}
  catch{throw Object.assign(new Error('The exam API returned a web page instead of JSON. Open the address printed by the server terminal and make sure the server is running.'),{status:r.status})}
