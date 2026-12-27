@@ -3,7 +3,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/index.mjs": {
-      "includeFiles": ["questions.json", "ai-ml-questions.json", "ftc101-questions.json"]
+      "includeFiles": "{questions.json,ai-ml-questions.json,ftc101-questions.json}"
     }
   },
   "rewrites": [
