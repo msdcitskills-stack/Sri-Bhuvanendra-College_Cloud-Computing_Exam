@@ -4,6 +4,7 @@
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh}
+body.exam-running,body.exam-running *{-webkit-user-select:none;user-select:none}
 .bg,.dots,.grain{position:fixed;inset:0;pointer-events:none}
 .bg{z-index:-3;background:radial-gradient(70% 65% at 12% 12%,#236e9c,transparent 72%),radial-gradient(55% 55% at 92% 88%,rgba(224,127,80,.55),transparent 72%),linear-gradient(145deg,#092846 0%,#164e78 50%,#466879 100%)}
 .dots{z-index:-2;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px);background-size:30px 30px}
