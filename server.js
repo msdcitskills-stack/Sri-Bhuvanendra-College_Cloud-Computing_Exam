@@ -7,11 +7,11 @@ require('dotenv').config({path:path.join(__dirname,'.env'),quiet:true});
 const {createXlsx}=require('./xlsx');
 const {createStore}=require('./lib/sqlite-store');
 const {DEFAULT_SUBJECT,SUBJECTS,scopedRollKey}=require('./lib/subjects');
+const {createExamPaper}=require('./lib/exam-sets');
 
-const PORT=process.env.PORT||3000,PASS=process.env.ADMIN_PASS||'MSDC@123',TIME=60*60e3,N=50;
+const PORT=process.env.PORT||3000,PASS=process.env.ADMIN_PASS||'MSDC@123',TIME=60*60e3;
 const file=name=>path.join(__dirname,name);
 const id=()=>crypto.randomBytes(16).toString('hex');
-const shuffle=items=>{const result=[...items];for(let i=result.length-1;i>0;i--){const j=crypto.randomInt(i+1);[result[i],result[j]]=[result[j],result[i]]}return result};
 const when=t=>t?new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'';
 
 function createServer(options={}){
@@ -134,8 +134,7 @@ function createServer(options={}){
       const stream=String(body.stream||'').trim().slice(0,40);
       if(!name||!roll||!stream)return send(res,400,{error:'Fill in all three fields.'});
       const session={token:id(),name,roll,stream,subject,start:now(),ans:{},
-       paper:shuffle([...SUBJECTS[subject].bank.keys()]).slice(0,N)
-        .map(index=>({id:index,order:shuffle([0,1,2,3])}))};
+       paper:createExamPaper(subject,SUBJECTS[subject].bank)};
       session.rollKey=scopedRollKey(subject,roll);
       if(!database.createSession(session))return send(res,409,{error:'This roll number has already started the exam. Ask your invigilator.'});
       refreshResults();return send(res,200,paper(session));

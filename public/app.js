@@ -27,10 +27,17 @@ async function readJsonResponse(r){
 async function api(path,body){return readJsonResponse(await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}))}
 async function adminGet(path){return readJsonResponse(await fetch('/api/'+path,{headers:{Authorization:`Bearer ${adminKey}`},cache:'no-store'}))}
 function show(id){['intro','exam','done'].forEach(s=>$('#'+s).hidden=s!==id);document.body.classList.toggle('exam-running',id==='exam');scrollTo(0,0)}
+function restoreHomeTitle(){
+ const title=$('#introTitle');
+ title.replaceChildren('Choose your ',el('span',{className:'sr-only',textContent:'examination'}),
+  el('span',{className:'hero-word-window',ariaHidden:'true'},
+   el('span',{className:'hero-word-track'},...['examination','assessment','test','examination'].map(word=>el('span',{textContent:word})))));
+}
 function showSubjectPicker(){if(!$('#subjectPicker').open)$('#subjectPicker').showModal()}
 function selectSubject(code){
  selectedSubject=code;const subject=SUBJECTS[code];
  $('#introTitle').textContent=subject.title;$('#introDetail').textContent=`${code} examination · 50 questions · 60 minutes`;
+ $('#backToSubjects').hidden=false;
  $('#examSubject').textContent=subject.label;
  $('#joinSubject').textContent=`${subject.label} · ${code}. The 60-minute timer starts as soon as you continue.`;
  document.title=`${subject.label} Examination`;
@@ -112,6 +119,7 @@ document.querySelectorAll('.subject-option').forEach(button=>{
  button.onclick=()=>selectSubject(button.dataset.subject)
 });
 $('#open').onclick=()=>{if(!selectedSubject){showSubjectPicker();return}$('#join').showModal()};
+$('#backToSubjects').onclick=showSubjectPicker;
 $('#join form').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('.primary');b.disabled=true;
  try{load(await api('start',{...Object.fromEntries(new FormData(e.target)),subject:selectedSubject}));$('#join').close();e.target.reset()}
  catch(x){e.target.querySelector('.err').textContent=x.message}b.disabled=false};
@@ -119,7 +127,7 @@ $('#previousQuestion').onclick=()=>setQuestion(currentQuestion-1);
 $('#nextQuestion').onclick=nextQuestion;
 $('#submit').onclick=openSubmitConfirmation;
 $('#confirm').onclose=()=>{if($('#confirm').returnValue==='yes')submit()};
-$('#next').onclick=()=>{localStorage.removeItem('ans-'+token);localStorage.removeItem('question-'+token);localStorage.removeItem('exam');token=null;selectedSubject=null;document.title='College Examinations';$('#introTitle').textContent='Choose your examination';$('#introDetail').textContent='50 questions, 60 minutes.';show('intro')};
+$('#next').onclick=()=>{localStorage.removeItem('ans-'+token);localStorage.removeItem('question-'+token);localStorage.removeItem('exam');token=null;selectedSubject=null;document.title='College Examinations';$('#backToSubjects').hidden=true;restoreHomeTitle();$('#introDetail').textContent='50 questions, 60 minutes.';show('intro')};
 
 let data=[],adminSubject=null,adminLoaded=false;
 function renderAdminHome(){
